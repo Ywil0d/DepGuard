@@ -1,82 +1,26 @@
+import re
+from urllib.parse import urlsplit, quote
 import requests
-import base64
 
-def parse_repo_url(repo_input: str) -> tuple[str, str]:
-    clean = repo_input.strip().rstrip("/")
-    if "github.com/" in clean:
-        clean = clean.split("github.com/")[-1]
-    if clean.endswith(".git"):
-        clean = clean[:-4]
-    parts = clean.split("/")
-    if len(parts) < 2:
-        raise ValueError("Geçersiz GitHub depo formatı. Örnek: psf/requests")
-    return parts[0], parts[1]
+def parse_repo_url(value):
+    value=value.strip().rstrip('/')
+    if '://' in value:
+        u=urlsplit(value)
+        if u.scheme!='https' or u.netloc.lower()!='github.com' or u.query or u.fragment: raise ValueError('Geçerli bir GitHub HTTPS adresi girin.')
+        value=u.path.strip('/')
+    if value.endswith('.git'): value=value[:-4]
+    if not re.fullmatch(r'[A-Za-z0-9-]+/[A-Za-z0-9_.-]+',value): raise ValueError('Depo biçimi: owner/repo')
+    return tuple(value.split('/'))
 
-def _fetch_via_raw_fallback(owner: str, repo: str) -> dict[str, str]:
-    """GitHub API limiti dolduğunda raw.githubusercontent.com üzerinden doğrudan dosya çeker."""
-    found_files = {}
-    branches = ["main", "master"]
-    filenames = ["requirements.txt", "pyproject.toml"]
-
-    for branch in branches:
-        for filename in filenames:
-            raw_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{filename}"
-            resp = requests.get(raw_url, timeout=10)
-            if resp.status_code == 200 and resp.text.strip():
-                found_files[filename] = resp.text
-        if found_files:
-            break
-
-    return found_files
-
-def fetch_dependency_files(owner: str, repo: str, token: str | None = None) -> dict[str, str]:
-    headers = {
-        "Accept": "application/vnd.github.v3+json",
-        "User-Agent": "DepGuard-Scanner"
-    }
-    if token:
-        headers["Authorization"] = f"token {token}"
-
-    repo_url = f"https://api.github.com/repos/{owner}/{repo}"
-    repo_resp = requests.get(repo_url, headers=headers, timeout=10)
-
-    # Rate limit (403/429) durumunda otomatik olarak Raw URL yedeğine geç
-    if repo_resp.status_code in (403, 429):
-        fallback_files = _fetch_via_raw_fallback(owner, repo)
-        if fallback_files:
-            return fallback_files
-        raise RuntimeError(
-            "GitHub API istek sınırı doldu ve kök dizinde dosya bulunamadı. "
-            "Alt klasörleri taramak için sol menüden ücretsiz bir GitHub Token girebilirsin."
-        )
-
-    if repo_resp.status_code == 404:
-        raise RuntimeError(f"'{owner}/{repo}' deposu bulunamadı veya gizli (Private).")
-    repo_resp.raise_for_status()
-
-    default_branch = repo_resp.json().get("default_branch", "main")
-
-    tree_url = f"https://api.github.com/repos/{owner}/{repo}/git/trees/{default_branch}?recursive=1"
-    tree_resp = requests.get(tree_url, headers=headers, timeout=10)
-
-    if tree_resp.status_code in (403, 429):
-        return _fetch_via_raw_fallback(owner, repo)
-
-    tree_resp.raise_for_status()
-
-    tree_items = tree_resp.json().get("tree", [])
-    target_paths = [
-        item["path"] for item in tree_items
-        if item["type"] == "blob" and (
-            item["path"].endswith("requirements.txt") or item["path"].endswith("pyproject.toml")
-        )
-    ]
-
-    found_files = {}
-    for file_path in target_paths[:3]:
-        raw_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{default_branch}/{file_path}"
-        resp = requests.get(raw_url, timeout=10)
-        if resp.status_code == 200:
-            found_files[file_path] = resp.text
-
-    return found_files
+def fetch_dependency_files(owner,repo,token=None):
+    headers={'Accept':'application/vnd.github+json','User-Agent':'DepGuard'}
+    if token: headers['Authorization']=f'Bearer {token}'
+    base=f'https://api.github.com/repos/{owner}/{repo}'
+    r=requests.get(base,headers=headers,timeout=15);r.raise_for_status()
+    branch=r.json()['default_branch']
+    r=requests.get(f'{base}/git/trees/{quote(branch,safe="")}',params={'recursive':1},headers=headers,timeout=20);r.raise_for_status()
+    paths=sorted([x['path'] for x in r.json().get('tree',[]) if x['type']=='blob' and x['path'].split('/')[-1] in ('requirements.txt','pyproject.toml')],key=lambda x:(x.count('/'),x))
+    files={}
+    for path in paths[:10]:
+        r=requests.get(f'{base}/contents/{quote(path,safe="/")}',params={'ref':branch},headers={**headers,'Accept':'application/vnd.github.raw+json'},timeout=15);r.raise_for_status();files[path]=r.text
+    return files

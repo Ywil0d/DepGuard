@@ -1,52 +1,19 @@
 import requests
 
-OSV_API_URL = "https://api.osv.dev/v1/query"
-
-def check_package_vulnerabilities(package_name: str, version: str) -> dict:
-    payload = {
-        "package": {
-            "name": package_name,
-            "ecosystem": "PyPI"
-        }
-    }
-    if version and version != "Unknown":
-        payload["version"] = version
-
+def check_package_vulnerabilities(package_name,version):
+    if not version or version=='Unknown': return {'status':'Sürüm bilinmiyor','vulns':[],'error':None}
     try:
-        resp = requests.post(OSV_API_URL, json=payload, timeout=10)
-        if resp.status_code != 200:
-            return {"status": "API Hatası", "vulns": [], "error": f"HTTP {resp.status_code}"}
-
-        data = resp.json()
-        vulns = data.get("vulns", [])
-        parsed_vulns = []
-
-        for v in vulns:
-            severity = "MEDIUM"
-            db_specific = v.get("database_specific", {})
-            if "severity" in db_specific:
-                severity = db_specific["severity"].upper()
-            elif v.get("severity"):
-                score_str = str(v["severity"][0].get("score", ""))
-                if "CRITICAL" in score_str:
-                    severity = "CRITICAL"
-                elif "HIGH" in score_str:
-                    severity = "HIGH"
-                elif "LOW" in score_str:
-                    severity = "LOW"
-
-            parsed_vulns.append({
-                "id": v.get("id", "N/A"),
-                "summary": v.get("summary", v.get("details", "Açıklama bulunmuyor")[:150]),
-                "severity": severity,
-                "aliases": ", ".join(v.get("aliases", []))
-            })
-
-        status_text = "Doğrulandı" if (version and version != "Unknown") else "Sürüm doğrulanamadı"
-        return {
-            "status": status_text,
-            "vulns": parsed_vulns,
-            "error": None
-        }
-    except Exception as e:
-        return {"status": "Bağlantı Hatası", "vulns": [], "error": str(e)}
+        payload={'package':{'name':package_name,'ecosystem':'PyPI'},'version':version}; out={}; seen=set()
+        while True:
+            r=requests.post('https://api.osv.dev/v1/query',json=payload,timeout=20);r.raise_for_status(); data=r.json()
+            for v in data.get('vulns',[]):
+                if v.get('withdrawn'): continue
+                severity=str((v.get('database_specific') or {}).get('severity','UNKNOWN')).upper()
+                if severity not in ('LOW','MEDIUM','HIGH','CRITICAL'): severity='UNKNOWN'
+                id=v['id'];out[id]={'id':id,'severity':severity,'summary':v.get('summary') or 'Açıklama yok','aliases':', '.join(v.get('aliases',[]))}
+            nxt=data.get('next_page_token')
+            if not nxt: break
+            if nxt in seen: raise ValueError('Tekrarlanan sayfa anahtarı')
+            seen.add(nxt);payload['page_token']=nxt
+        return {'status':'Doğrulandı','vulns':list(out.values()),'error':None}
+    except (requests.RequestException,ValueError,KeyError,TypeError) as e: return {'status':'API Hatası','vulns':[],'error':type(e).__name__}
