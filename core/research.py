@@ -1,13 +1,17 @@
 from datetime import datetime, timezone
 import requests
 from packaging.version import Version, InvalidVersion
-from .dependency_parser import parse_requirements_txt,parse_pyproject_toml
+from .dependency_parser import (parse_requirements_txt,parse_pyproject_toml,parse_setup_cfg,parse_setup_py,parse_pipfile,dependency_file_kind)
 from .osv_scanner import check_package_vulnerabilities
 
 def collect_packages(files):
     result={}
     for path,content in files.items():
-        parser=parse_pyproject_toml if path.endswith('pyproject.toml') else parse_requirements_txt
+        kind=dependency_file_kind(path)
+        parsers={'requirements':parse_requirements_txt,'pyproject.toml':parse_pyproject_toml,'setup.cfg':parse_setup_cfg,'setup.py':parse_setup_py,'pipfile':parse_pipfile}
+        parser=parsers.get(kind)
+        if parser is None:
+            continue
         for declaration in parser(content):
             # Normalize legacy parser outputs before using the v2 schema.
             row=dict(declaration)

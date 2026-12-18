@@ -1,4 +1,4 @@
-# DepGuard v2.1 — Açık Kaynak Yazılımlarda Güvenlik Açığı Tespiti ve Risk Analizi
+# DepGuard v2.2 — Açık Kaynak Yazılımlarda Güvenlik Açığı Tespiti ve Risk Analizi
 
 DepGuard, açık kaynak Python projelerindeki doğrudan bildirilen bağımlılıkları inceleyen bir araştırma prototipidir. Bilinen güvenlik açığı kayıtlarını paket sürümleriyle eşleştirir; sürüm yaşı, güncellik ve açıklık ciddiyetini raporlar.
 
@@ -39,8 +39,8 @@ Tarayıcıda http://localhost:8501 adresini açın. Herkese açık GitHub depola
 
 ## Kullanım
 
-- **GitHub Depo Analizi:** GitHub HTTPS adresini veya owner/repo biçimini girerek varsayılan daldaki en fazla 10 desteklenen bağımlılık dosyasını analiz edin.
-- **Dosya Analizi:** requirements.txt veya pyproject.toml dosyası yükleyin.
+- **GitHub Depo Analizi:** GitHub HTTPS adresini veya owner/repo biçimini girerek varsayılan daldaki en fazla 10 desteklenen bağımlılık dosyasını analiz edin (requirements*.txt/.in, requirements klasörü, pyproject.toml, setup.cfg, statik setup.py, Pipfile). GitHub Depo Analizi ekranında örnek depo seçilebilir.
+- **Dosya Analizi:** requirements*.txt/.in, pyproject.toml, setup.cfg, statik setup.py veya Pipfile yükleyin.
 - **Advisory Analizi:** GitHub Advisory Database üzerindeki en yeni incelenmiş pip kayıtlarını görüntüleyin.
 - **Araştırma ve Raporlama:** Oturum analizlerini, tablo ve grafikleri inceleyin; CSV, JSON ve PNG çıktıları indirin.
 - **Metodoloji:** Risk göstergesinin formülünü ve sınırlılıkları inceleyin.
@@ -77,7 +77,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -v
 ```
 
-18 Aralık 2026 tarihinde 24 otomatik test başarıyla çalıştırılmıştır. Dosya yükleme, arayüz gezinmesi, eski ayrıştırıcı veri biçimi ve tokensız GitHub sorgusu için regresyon testleri eklenmiştir. Ayrıntılar: [Test sonuçları](docs/test-sonuclari.md). Ağ hataları ve OSV yanıtları kontrollü taklit verilerle test edilir; bu sonuç gerçek ağ hizmetlerinin sürekli erişilebilir olduğunu göstermez.
+18 Aralık 2026 tarihinde 42 otomatik test başarıyla çalıştırılmıştır. Dosya yükleme, arayüz gezinmesi, eski ayrıştırıcı veri biçimi ve tokensız GitHub sorgusu için regresyon testleri eklenmiştir. v2.2 dosya biçimi keşfi ve statik ayrıştırma için ek senaryolar içerir. Ayrıntılar: [Test sonuçları](docs/test-sonuclari.md). Ağ hataları ve OSV yanıtları kontrollü taklit verilerle test edilir; bu sonuç gerçek ağ hizmetlerinin sürekli erişilebilir olduğunu göstermez.
 
 ## Araştırma çıktıları
 
@@ -97,4 +97,4 @@ Aşağıdaki görseller vize dönemindeki tasarımı temsil etmektedir; v2 uygul
 
 ## Sınırlılıklar
 
-Yalnızca kesin bildirilen paket sürümleri OSV ile sorgulanır. Kurulu ortam, geçişli bağımlılıklar ve ortam işaretçileri çözümlenmez. API hatası veya eksik sürüm açıklık bulunmaması anlamına gelmez. Risk göstergesi Critical=25, High=15, Medium=8 ve Low=3 ağırlıkları ile hesaplanır ve 100'de sınırlandırılır; bilinmeyen ciddiyet ayrı gösterilir. Bu puan resmi CVSS değildir. Sürüm yaşı tek başına güvenlik açığı kanıtı değildir.
+Yalnızca kesin bildirilen paket sürümleri OSV ile sorgulanır. Kurulu ortam, geçişli bağımlılıklar, dinamik setup.py ifadeleri, dosya içeriğine bağlı -r yönergeleri ve ortam işaretçileri çözümlenmez. Python dışındaki ekosistemler ve lock dosyaları desteklenmez. API hatası veya eksik sürüm açıklık bulunmaması anlamına gelmez. Risk göstergesi Critical=25, High=15, Medium=8 ve Low=3 ağırlıkları ile hesaplanır ve 100'de sınırlandırılır; bilinmeyen ciddiyet ayrı gösterilir. Bu puan resmi CVSS değildir. Sürüm yaşı tek başına güvenlik açığı kanıtı değildir.

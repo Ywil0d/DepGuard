@@ -1,6 +1,7 @@
 import re
 from urllib.parse import urlsplit, quote
 import requests
+from core.dependency_parser import dependency_file_kind
 
 def parse_repo_url(value):
     value=value.strip().rstrip('/')
@@ -18,7 +19,10 @@ def fetch_dependency_files(owner,repo):
     r=requests.get(base,headers=headers,timeout=15);r.raise_for_status()
     branch=r.json()['default_branch']
     r=requests.get(f'{base}/git/trees/{quote(branch,safe="")}',params={'recursive':1},headers=headers,timeout=20);r.raise_for_status()
-    paths=sorted([x['path'] for x in r.json().get('tree',[]) if x['type']=='blob' and x['path'].split('/')[-1] in ('requirements.txt','pyproject.toml')],key=lambda x:(x.count('/'),x))
+    tree=r.json()
+    paths=sorted([x['path'] for x in tree.get('tree',[]) if x['type']=='blob' and dependency_file_kind(x['path'])],key=lambda x:(x.count('/'),x.lower()))
+    if tree.get('truncated') and not paths:
+        raise ValueError('GitHub depo ağacı eksik döndü. Bağımlılık dosyasını doğrudan yükleyin.')
     files={}
     for path in paths[:10]:
         r=requests.get(f'{base}/contents/{quote(path,safe="/")}',params={'ref':branch},headers={**headers,'Accept':'application/vnd.github.raw+json'},timeout=15);r.raise_for_status();files[path]=r.text

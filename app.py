@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 import requests
 from core.github_analyzer import parse_repo_url,fetch_dependency_files
+from core.dependency_parser import dependency_file_kind
 from core.research import collect_packages,scan_packages
 from core.risk_analyzer import calculate_risk_metrics
 
@@ -23,7 +24,7 @@ st.sidebar.caption('DEPENDENCY SECURITY / RESEARCH')
 PAGES=['Genel Bakış','GitHub Depo Analizi','Dosya Analizi','Advisory Analizi','Araştırma ve Raporlama','Metodoloji']
 if 'page' not in st.session_state: st.session_state.page=PAGES[0]
 page=st.sidebar.radio('Çalışma alanı',PAGES,key='page')
-st.sidebar.caption('v2.1 • Araştırma prototipi')
+st.sidebar.caption('v2.2 • Araştırma prototipi')
 st.sidebar.caption('Herkese açık GitHub verileri • Token gerekmez')
 
 def navigate(destination):
@@ -52,7 +53,7 @@ def table(rows):
 def run(files,label,kind):
     try:
         packages=collect_packages(files)
-        if not packages: st.warning('Desteklenen bağımlılık bildirimi bulunamadı.');return
+        if not packages: st.warning('Dosya bulundu ancak okunabilir Python bağımlılık bildirimi yok. Dinamik setup.py veya yalnızca araç ayarı içeren pyproject.toml olabilir; bu sonuç güvenlik değerlendirmesi değildir.');return
         if len(packages)>150: st.error('150 bildirim sınırı aşıldı. Daha küçük bir dosya seçin.');return
         bar=st.progress(0,text='Analiz başlıyor...')
         rows=scan_packages(packages,lambda i,n:bar.progress(i/n,text=f'{i}/{n} bildirim işlendi'))
@@ -96,7 +97,7 @@ if page=='Genel Bakış':
     b.metric('İncelenen paket-sürüm',total)
     c.metric('OSV ile doğrulanan',checked)
     st.subheader('Analiz başlat')
-    for col,title,desc,dest in zip(st.columns(3),['GitHub deposu','Bağımlılık dosyası','Advisory araştırması'],['Herkese açık bir deponun bağımlılıklarını tara.','requirements.txt veya pyproject.toml yükle.','Gerçek güvenlik kayıtlarını incele ve karşılaştır.'],PAGES[1:4]):
+    for col,title,desc,dest in zip(st.columns(3),['GitHub deposu','Bağımlılık dosyası','Advisory araştırması'],['Herkese açık bir deponun bağımlılıklarını tara.','Python bağımlılık bildirimini yükle.','Gerçek güvenlik kayıtlarını incele ve karşılaştır.'],PAGES[1:4]):
         with col:
             st.markdown('**'+title+'**')
             st.write(desc)
@@ -119,22 +120,32 @@ if page=='Genel Bakış':
     else: st.info('Henüz analiz yapılmadı. Yukarıdan bir analiz türü seçin.')
     st.caption('Veri kaynakları: GitHub Advisory / REST API, PyPI ve OSV. Sonuçlar yalnızca bildirilen doğrudan bağımlılıkları kapsar.')
 elif page=='GitHub Depo Analizi':
-    repo=st.text_input('GitHub depo adresi',placeholder='owner/repo')
+    st.caption('Python depoları desteklenir; diğer programlama dillerinin paketleri taranmaz.')
+    examples={'DepGuard (örnek)':'Ywil0d/DepGuard','Requests':'psf/requests','Flask':'pallets/flask'}
+    selected=st.selectbox('Örnek depo seç (isteğe bağlı)', ['Kendi depomu gireceğim',*examples],key='repo_example')
+    def use_example():
+        st.session_state.repo_input=examples.get(st.session_state.repo_example,'')
+    st.button('Örnek adresi doldur',on_click=use_example,disabled=selected not in examples)
+    repo=st.text_input('GitHub depo adresi',placeholder='owner/repo',key='repo_input')
     if st.button('Depoyu analiz et',type='primary'):
         try:
             owner,name=parse_repo_url(repo);files=public_files(owner,name)
-            if not files: st.warning('Desteklenen dosya bulunamadı.')
-            else: run(files,f'{owner}/{name}','github')
+            if not files:
+                st.warning('Depo mevcut, ancak desteklenen Python bağımlılık dosyası bulunamadı. Depo başka bir dilde olabilir veya bağımlılıklarını farklı biçimde tanımlıyor olabilir.')
+                st.info('Örnek depo seçebilir veya bağımlılık dosyanızı Dosya Analizi bölümünden yükleyebilirsiniz. Bu durum paketin güvenli olduğu anlamına gelmez.')
+            else:
+                st.caption('Bulunan dosyalar: '+', '.join(files))
+                run(files,f'{owner}/{name}','github')
         except (ValueError,requests.RequestException,KeyError) as e: st.error(f'Depo alınamadı: {github_error(e)}')
-    st.caption('Varsayılan dalda en fazla 10 requirements.txt veya pyproject.toml dosyası taranır.')
+    st.caption('Varsayılan dalda en fazla 10 desteklenen dosya taranır: requirements*.txt/.in, requirements klasörü, pyproject.toml, setup.cfg, statik setup.py ve Pipfile.')
     records=[r for r in st.session_state.history if r.get('kind')=='github']
     if records: render(records[-1])
 elif page=='Dosya Analizi':
-    files=st.file_uploader('Bağımlılık dosyalarını yükle',type=['txt','toml'],accept_multiple_files=True)
+    files=st.file_uploader('Bağımlılık dosyalarını yükle',accept_multiple_files=True)
     if st.button('Dosyaları analiz et',type='primary'):
         try:
             if not files: st.warning('Dosya seçin.')
-            elif any(f.name not in ('requirements.txt','pyproject.toml') for f in files): st.error('Yalnızca requirements.txt ve pyproject.toml desteklenir.')
+            elif any(dependency_file_kind(f.name) is None for f in files): st.error('Yalnızca desteklenen Python bağımlılık dosyalarını yükleyin (requirements*.txt/.in, pyproject.toml, setup.cfg, setup.py, Pipfile).')
             elif len({f.name for f in files})!=len(files): st.error('Aynı adlı birden fazla dosya yüklemeyin.')
             else: run({f.name:f.getvalue().decode('utf-8-sig') for f in files},'Dosya analizi','file')
         except UnicodeError: st.error('UTF-8 dosyası yükleyin.')

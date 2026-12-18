@@ -81,3 +81,61 @@ tests/test_v2.py::test_duplicate PASSED                                  [100%]
 
 ============================== 24 passed in 5.36s ==============================
 ```
+
+
+## v2.2 — Bağımlılık dosyası keşfi ve ayrıştırma
+
+18 Aralık 2026: 18 yeni otomatik test eklenmiştir. 8 desteklenen dosya yolu, 5 desteklenmeyen dosya yolu, iç içe dosya keşfi, setup.py statik analizi, dinamik setup.py atlama, Pipfile ve Python dışı depoda dosya bulunmaması doğrulanmıştır. Eski 24 test de yeniden çalıştırılmıştır. Sonuç: **42 başarılı, 0 başarısız**. setup.py hiçbir durumda çalıştırılmaz. Dinamik bağımlılık ifadeleri çözümlenmez.
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/d5d1b6b64b72/DepGuard
+collecting ... collected 42 items
+
+tests/test_dependency_parser.py::DependencyParserTests::test_poetry_parser PASSED [  2%]
+tests/test_dependency_parser.py::DependencyParserTests::test_pyproject_parser PASSED [  4%]
+tests/test_dependency_parser.py::DependencyParserTests::test_requirements_parser PASSED [  7%]
+tests/test_final_regressions.py::test_legacy_parser_rows PASSED          [  9%]
+tests/test_final_regressions.py::test_public_github_without_authorization PASSED [ 11%]
+tests/test_final_regressions.py::test_file_to_risk_integration PASSED    [ 14%]
+tests/test_final_regressions.py::test_dashboard_navigation PASSED        [ 16%]
+tests/test_final_regressions.py::test_invalid_repo_error PASSED          [ 19%]
+tests/test_final_regressions.py::test_snapshot_advisory PASSED           [ 21%]
+tests/test_final_regressions.py::test_methodology_and_file_page PASSED   [ 23%]
+tests/test_final_regressions.py::test_uploaded_requirements_end_to_end PASSED [ 26%]
+tests/test_manifest_discovery.py::test_manifest_types[requirements-dev.txt] PASSED [ 28%]
+tests/test_manifest_discovery.py::test_manifest_types[requirements/local.txt] PASSED [ 30%]
+tests/test_manifest_discovery.py::test_manifest_types[requirements/base.in] PASSED [ 33%]
+tests/test_manifest_discovery.py::test_manifest_types[nested/dev-requirements.txt] PASSED [ 35%]
+tests/test_manifest_discovery.py::test_manifest_types[setup.py] PASSED   [ 38%]
+tests/test_manifest_discovery.py::test_manifest_types[setup.cfg] PASSED  [ 40%]
+tests/test_manifest_discovery.py::test_manifest_types[Pipfile] PASSED    [ 42%]
+tests/test_manifest_discovery.py::test_manifest_types[pyproject.toml] PASSED [ 45%]
+tests/test_manifest_discovery.py::test_other_files_not_dependencies[README.md] PASSED [ 47%]
+tests/test_manifest_discovery.py::test_other_files_not_dependencies[package.json] PASSED [ 50%]
+tests/test_manifest_discovery.py::test_other_files_not_dependencies[pom.xml] PASSED [ 52%]
+tests/test_manifest_discovery.py::test_other_files_not_dependencies[requirements/constraints.txt] PASSED [ 54%]
+tests/test_manifest_discovery.py::test_other_files_not_dependencies[constraints.txt] PASSED [ 57%]
+tests/test_manifest_discovery.py::test_discover_nested_manifests PASSED  [ 59%]
+tests/test_manifest_discovery.py::test_setup_py_static_no_execution PASSED [ 61%]
+tests/test_manifest_discovery.py::test_dynamic_setup_is_not_guessed PASSED [ 64%]
+tests/test_manifest_discovery.py::test_pipfile PASSED                    [ 66%]
+tests/test_manifest_discovery.py::test_non_python_has_no_manifest PASSED [ 69%]
+tests/test_v2.py::test_pin PASSED                                        [ 71%]
+tests/test_v2.py::test_range PASSED                                      [ 73%]
+tests/test_v2.py::test_wildcard PASSED                                   [ 76%]
+tests/test_v2.py::test_poetry PASSED                                     [ 78%]
+tests/test_v2.py::test_empty PASSED                                      [ 80%]
+tests/test_v2.py::test_repo PASSED                                       [ 83%]
+tests/test_v2.py::test_bad_repo PASSED                                   [ 85%]
+tests/test_v2.py::test_unknown_no_network PASSED                         [ 88%]
+tests/test_v2.py::test_api_error PASSED                                  [ 90%]
+tests/test_v2.py::test_unknown_severity PASSED                           [ 92%]
+tests/test_v2.py::test_partial PASSED                                    [ 95%]
+tests/test_v2.py::test_score PASSED                                      [ 97%]
+tests/test_v2.py::test_duplicate PASSED                                  [100%]
+
+============================= 42 passed in 10.42s ==============================
+```
