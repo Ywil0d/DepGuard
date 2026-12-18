@@ -1,43 +1,60 @@
 digraph Activity {
-  graph [rankdir=TB, bgcolor="white", pad=.16, nodesep=.35, ranksep=.35, splines=ortho, fontname="DejaVu Sans", label="DepGuard v2.2 — Activity Diyagramı\nPaket-sürüm analizi iş akışı", labelloc=t, fontsize=14, fontcolor="#142d43"];
-  node [shape=box, style="rounded,filled", fillcolor="#eaf3f7", color="#28475f", fontname="DejaVu Sans", fontsize=10.5, margin=".14,.08"];
-  edge [color="#536d80", fontname="DejaVu Sans", fontsize=9, arrowsize=.7];
-  start [shape=circle, label="", width=.20, fixedsize=true, style=filled, fillcolor="#142d43"];
-  input [label="Analiz türünü seç"];
-  kind [shape=diamond, label="GitHub deposu mu?", style=filled, fillcolor="#fff5de"];
-  repo [label="Depo adresini doğrula;\nvarsayılan dalı ve dosyaları al"];
-  upload [label="Dosyayı yükle;\nadını ve UTF-8 kodlamasını kontrol et"];
-  available [shape=diamond, label="Geçerli dosya\nvar mı?", style=filled, fillcolor="#fff5de"];
-  error [label="Açıklayıcı hata /\nuyarı göster", fillcolor="#fae8e6"];
-  parse [label="Desteklenen bildirimleri ayrıştır;\nyinelenen kayıtları birleştir"];
-  valid [shape=diamond, label="1–150 bağımlılık\nbildirimi var mı?", style=filled, fillcolor="#fff5de"];
-  next [label="Sıradaki paket-sürüm bildirimi"];
-  pypi [label="PyPI sürüm / tarih bilgilerini sorgula;\nhata veya eksik veriyi işaretle"];
-  pin [shape=diamond, label="Kesin sürüm\nbildirildi mi?", style=filled, fillcolor="#fff5de"];
-  osv [label="OSV ile bilinen açıklıkları sorgula"];
-  unknown [label="Sürüm bilinmiyor;\nOSV sorgusu yapma", fillcolor="#fff5de"];
-  status [label="Doğrulandı / API hatası;\nciddiyeti ve kayıtları sakla"];
-  collect [label="Paket-sürüm kaydını sakla;\nilerleme durumunu güncelle"];
-  more [shape=diamond, label="Başka bildirim\nvar mı?", style=filled, fillcolor="#fff5de"];
-  merge [label="Paket-sürüm kayıtlarını tekilleştir"];
-  risk [label="Risk göstergesi, kapsam ve\nciddiyet dağılımını hesapla"];
-  report [label="Sonuçları tablo ve grafiklerle göster;\noturum geçmişine ekle"];
-  export [label="İsteğe bağlı CSV / JSON / PNG dışa aktar"];
-  end [shape=doublecircle,label="",width=.23,fixedsize=true,style=filled,fillcolor="#142d43"];
-  start -> input -> kind;
-  kind -> repo [xlabel="Evet"]; kind -> upload [xlabel="Hayır"];
-  {rank=same; repo;upload;}
-  repo -> available; upload -> available;
-  available -> parse [xlabel="Evet"]; available -> error [xlabel="Hayır"];
-  parse -> valid;
-  valid -> next [xlabel="Evet"]; valid -> error [xlabel="Hayır"];
-  next -> pypi -> pin;
-  pin -> osv [xlabel="Evet"]; pin -> unknown [xlabel="Hayır"];
-  osv -> status -> collect; unknown -> collect;
-  collect -> more;
-  more -> next [xlabel="Evet", constraint=false];
-  more -> merge [xlabel="Hayır"];
-  merge -> risk -> report -> export -> end;
-  error -> end [constraint=false];
-  {rank=same; osv;unknown;}
+ graph [newrank=true,rankdir=TB,bgcolor=white,pad=.12,nodesep=.30,ranksep=.29,splines=polyline,fontname="DejaVu Sans",label="DepGuard v2.2 — Activity Diyagramı",labelloc=t,fontsize=14];
+ node [shape=box,style="rounded,filled",fillcolor="#eaf3f7",color="#28475f",fontname="DejaVu Sans",fontsize=10.5,margin=".10,.06"];
+ edge [color="#536d80",fontname="DejaVu Sans",fontsize=9,arrowsize=.65];
+ subgraph cluster_input {
+ label="1. Girdi ve doğrulama";color="#a5bdcb";style=rounded;
+ start [shape=circle,label="",width=.16,fixedsize=true,style=filled,fillcolor="#142d43"];
+ kind [shape=diamond,style=filled,fillcolor="#fff5de",label="GitHub mı?"];
+ repo [label="Adres / dal / dosyalar\n(en çok 10)"];
+ file [label="Dosya adı ve\nUTF-8 kontrolü"];
+ valid [shape=diamond,style=filled,fillcolor="#fff5de",label="Geçerli\ndosya?"];
+ parse [label="Ayrıştır ve\ntekilleştir"];
+ count [shape=diamond,style=filled,fillcolor="#fff5de",label="1–150\nbildirim?"];
+ err [label="Hata göster;\nanalizi durdur",fillcolor="#fae8e6"];
+ start -> kind;
+ kind -> repo [label="Evet"]; kind -> file [label="Hayır"];
+ {rank=same;repo;file;}
+ repo -> valid; file -> valid;
+ valid -> parse [label="Evet"];
+ valid -> err [label="Hayır"];
+ parse -> count;
+ err_end [shape=doublecircle,label="",width=.2,fixedsize=true,style=filled,fillcolor="#142d43"];
+ err -> err_end;
+ count -> err [label="Hayır",constraint=false];
+ a_out [shape=circle,label="A",width=.27,fixedsize=true,style=filled,fillcolor="white"];
+ count -> a_out [label="Evet"];
+ }
+ subgraph cluster_scan {
+ label="2. Paket-sürüm taraması";color="#a5bdcb";style=rounded;
+ a_in [shape=circle,label="A",width=.27,fixedsize=true,style=filled,fillcolor="white"];
+ next [label="Sıradaki paket-sürüm"];
+ pypi [label="PyPI sürüm ve tarih;\neksikliği kaydet"];
+ pin [shape=diamond,style=filled,fillcolor="#fff5de",label="Kesin sürüm?"];
+ osv [label="OSV açıklık sorgusu"];
+ unk [label="Sürüm bilinmiyor;\nOSV atlanır",fillcolor="#fff5de"];
+ status [label="Doğrulandı / API hatası;\nciddiyetleri kaydet"];
+ collect [label="Kaydı sakla;\nilerlemeyi güncelle"];
+ more [shape=diamond,style=filled,fillcolor="#fff5de",label="Başka bildirim?"];
+ a_in -> next -> pypi -> pin;
+ pin -> osv [label="Evet"]; pin -> unk [label="Hayır"];
+ {rank=same;osv;unk;}
+ osv -> status -> collect; unk -> collect;
+ collect -> more;
+ more -> next [label="Evet",constraint=false];
+ b_out [shape=circle,label="B",width=.27,fixedsize=true,style=filled,fillcolor="white"];
+ more -> b_out [label="Hayır"];
+ }
+ subgraph cluster_report {
+ label="3. Analiz ve raporlama";color="#a5bdcb";style=rounded;
+ b_in [shape=circle,label="B",width=.27,fixedsize=true,style=filled,fillcolor="white"];
+ merge [label="Paket-sürüm kayıtlarını\ntekilleştir"];
+ risk [label="Risk göstergesi, kapsam,\nciddiyet dağılımı"];
+ report [label="Tablo ve grafikler;\noturum geçmişi"];
+ export [label="İsteğe bağlı\nCSV / JSON / PNG"];
+ end [shape=doublecircle,label="",width=.2,fixedsize=true,style=filled,fillcolor="#142d43"];
+ b_in -> merge -> risk -> report -> export -> end;
+ }
+ {rank=same;start;a_in;b_in;}
+ start -> a_in -> b_in [style=invis,weight=20];
 }

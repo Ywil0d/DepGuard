@@ -19,7 +19,7 @@ digraph Class {
   ui -> gh;
   ui -> research;
   ui -> risk;
-  ui -> parser [label="format validation",constraint=false];
+  ui -> parser [constraint=false];
   gh -> parser;
   research -> parser;
   research -> osv;

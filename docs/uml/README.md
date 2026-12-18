@@ -14,7 +14,7 @@ Araştırmacı genel bakışı görüntüler, GitHub deposu ve yüklenen bağım
 
 ![Activity](activity-diagram.png)
 
-Diyagram yalnızca depo ve dosya tabanlı paket-sürüm analizinin iş akışını gösterir; bağımsız Advisory ekranı bu akışa dahil değildir. Dosya ve bildirim doğrulaması yapılır, paketler ayrıştırılır, PyPI bilgileri alınır ve kesin sürümler OSV ile sorgulanır. API hatası, belirsiz sürüm ve bilinmeyen ciddiyet açıkça ayrıştırılır. En çok 10 depo dosyası ve 150 bildirim sınırı vardır. Paket-sürüm kayıtları tekilleştirilir; kapsam, risk göstergesi, tablo ve grafikler oluşturulur.
+A ve B bağlantı düğümleri, üç sütunlu akışın devam noktalarını gösterir. Diyagram yalnızca depo ve dosya tabanlı paket-sürüm analizinin iş akışını gösterir; bağımsız Advisory ekranı bu akışa dahil değildir. Dosya ve bildirim doğrulaması yapılır, paketler ayrıştırılır, PyPI bilgileri alınır ve kesin sürümler OSV ile sorgulanır. API hatası, belirsiz sürüm ve bilinmeyen ciddiyet açıkça ayrıştırılır. En çok 10 depo dosyası ve 150 bildirim sınırı vardır. Paket-sürüm kayıtları tekilleştirilir; kapsam, risk göstergesi, tablo ve grafikler oluşturulur.
 
 ## Şekil 3. Class diyagramı
 
