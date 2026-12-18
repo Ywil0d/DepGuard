@@ -1,0 +1,40 @@
+digraph UseCase {
+  graph [rankdir=LR, bgcolor="white", pad=.18, nodesep=.28, ranksep=.7, splines=polyline, fontname="DejaVu Sans", fontsize=14, label="DepGuard v2.2 — Use Case Diyagramı", labelloc=t, fontcolor="#142d43"];
+  node [fontname="DejaVu Sans", fontsize=11, color="#28475f", penwidth=1.2];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#536d80", arrowsize=.7];
+  user [shape=box, style=filled, fillcolor="#e5eef4", label="«actor»\nAraştırmacı / Kullanıcı"];
+  github [shape=box, style=filled, fillcolor="#e5eef4", label="«actor»\nGitHub REST API"];
+  pypi [shape=box, style=filled, fillcolor="#e5eef4", label="«actor»\nPyPI JSON API"];
+  osv [shape=box, style=filled, fillcolor="#e5eef4", label="«actor»\nOSV API"];
+  subgraph cluster_system {
+    label="DepGuard sistemi"; color="#28475f"; penwidth=1.3; style="rounded"; margin=18;
+    node [shape=ellipse, style=filled, fillcolor="#f1f7fa", width=2.8, height=.58];
+    dashboard [label="Genel bakışı\ngörüntüle"];
+    repo [label="GitHub deposunu\nanaliz et"];
+    file [label="Bağımlılık dosyasını\nanaliz et"];
+    advisory [label="Advisory verilerini\nincele"];
+    report [label="Analiz sonuçlarını\ngörüntüle"];
+    method [label="Metodolojiyi\nincele"];
+    get [label="Depo dosyalarını\nal"];
+    parse [label="Bağımlılıkları\nayrıştır ve tekilleştir"];
+    query [label="Paket bilgilerini\nsorgula"];
+    risk [label="Risk göstergesini ve\nkapsamı hesapla"];
+    export [label="CSV / JSON / PNG\ndışa aktar"];
+    {rank=same; dashboard; repo; file; advisory; report; method;}
+    {rank=same; get; parse; query; risk; export;}
+    repo -> get [style=dashed, arrowhead=open, label="«include»"];
+    repo -> parse [style=dashed, arrowhead=open, label="«include»"];
+    file -> parse [style=dashed, arrowhead=open, label="«include»"];
+    repo -> query [style=dashed, arrowhead=open, label="«include»"];
+    file -> query [style=dashed, arrowhead=open, label="«include»"];
+    report -> risk [style=dashed, arrowhead=open, label="«include»"];
+    export -> report [style=dashed, arrowhead=open, label="«extend»"];
+    export -> advisory [style=dashed, arrowhead=open, label="«extend»", constraint=false];
+  }
+  user -> {dashboard repo file advisory report method} [dir=none];
+  get -> github [dir=none];
+  advisory -> github [dir=none, constraint=false];
+  query -> pypi [dir=none];
+  query -> osv [dir=none, label="Kesin sürüm"];
+  {rank=same; github; pypi; osv;}
+}

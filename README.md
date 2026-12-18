@@ -89,11 +89,11 @@ python -m pytest -v
 
 ## UML diyagramları
 
-Aşağıdaki görseller vize dönemindeki tasarımı temsil etmektedir; v2 uygulamasının güncel diyagramları final çalışması kapsamında düzenlenecektir.
+Aşağıdaki diyagramlar final için DepGuard v2.2 kaynak koduna uygun olarak güncellenmiştir. [Diyagram açıklamaları ve düzenlenebilir kaynaklar](docs/uml/README.md).
 
-- [Use Case](docs/uml/use-case-diagram.png)
-- [Activity](docs/uml/activity-diagram.png)
-- [Class](docs/uml/class-diagram.png)
+- [Use Case](docs/uml/use-case-diagram.png) · [PDF](docs/uml/use-case-diagram.pdf)
+- [Activity](docs/uml/activity-diagram.png) · [PDF](docs/uml/activity-diagram.pdf)
+- [Class](docs/uml/class-diagram.png) · [PDF](docs/uml/class-diagram.pdf)
 
 ## Sınırlılıklar
 

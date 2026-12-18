@@ -1,0 +1,32 @@
+digraph Class {
+  graph [rankdir=TB, bgcolor="white", pad=.22, nodesep=.42, ranksep=.68, splines=polyline, fontname="DejaVu Sans", label="DepGuard v2.2 — Class Diyagramı\nModül tabanlı uygulama ve veri yapıları", labelloc=t, fontsize=14, fontcolor="#142d43"];
+  node [shape=record, style=filled, fillcolor="#eaf3f7", color="#28475f", fontname="DejaVu Sans", fontsize=10.5, margin=".12,.07"];
+  edge [style=dashed, arrowhead=open, arrowsize=.75, color="#536d80", fontname="DejaVu Sans", fontsize=9];
+  ui [label="{«module» app.py|+ public_files(owner, name)\l+ run(files, label, kind)\l+ render(record)\l+ table(rows)\l+ chart_png(values)\l+ snapshot()\l}"];
+  gh [label="{«module» github_analyzer.py|+ parse_repo_url(value)\l+ fetch_dependency_files(owner, repo)\l}"];
+  research [label="{«module» research.py|+ collect_packages(files)\l+ pypi_metadata(name, version, now)\l+ scan_packages(packages, progress)\l}"];
+  risk [label="{«module» risk_analyzer.py|+ SEVERITY_WEIGHTS : dict\l+ calculate_risk_metrics(scan_results)\l}"];
+  parser [label="{«module» dependency_parser.py|+ dependency_file_kind(path)\l+ parse_requirements_txt(content)\l+ parse_pyproject_toml(content)\l+ parse_setup_cfg(content)\l+ parse_setup_py(content)\l+ parse_pipfile(content)\l}"];
+  osv [label="{«module» osv_scanner.py|+ check_package_vulnerabilities(package_name, version)\l}"];
+  dependency [fillcolor="#faf5e7",label="{«dataType» Dependency (dict)|name : str\lversion : str\lis_pinned : bool\lconstraint : str\lmarker : str\lnote : str\lsource : str\l}"];
+  scan [fillcolor="#faf5e7",label="{«dataType» ScanResult (dict)|latest : str / None\lage_days : int / None\loutdated : bool / None\lpypi_status : str\lstatus : str\lvulns : list\lerror : str / None\lcollected_at : str\l}"];
+  metrics [fillcolor="#faf5e7",label="{«dataType» RiskMetrics (dict)|total_packages : int\lchecked_count / failed_count / unknown_count : int\lvulnerable_packages / total_vulns : int\lrisk_score : int\lseverity_counts : dict\lassessment : str\l}"];
+  record [fillcolor="#faf5e7",label="{«dataType» AnalysisRecord (dict)|label : str\lkind : str\lfiles : list\ldate : str\lrows : list of ScanResult\l}"];
+  {rank=same; gh;research;risk;}
+  {rank=same; parser;osv;}
+  {rank=same; dependency;metrics;}
+  {rank=same; scan;}
+  ui -> gh;
+  ui -> research;
+  ui -> risk;
+  ui -> parser [label="format validation",constraint=false];
+  gh -> parser;
+  research -> parser;
+  research -> osv;
+  parser -> dependency;
+  research -> scan;
+  risk -> metrics;
+  ui -> record;
+  scan -> dependency [constraint=false];
+  record -> scan [style=solid,arrowhead=normal,arrowtail=diamond,dir=both,label="1 : 0..* "];
+}
