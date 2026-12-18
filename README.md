@@ -1,56 +1,100 @@
-# DepGuard
+# DepGuard v2.0 — Açık Kaynak Yazılımlarda Güvenlik Açığı Tespiti ve Risk Analizi
 
-**Python projelerindeki paketlerin güvenlik risklerini inceleyen bir araştırma projesi.**
+DepGuard, açık kaynak Python projelerindeki doğrudan bildirilen bağımlılıkları inceleyen bir araştırma prototipidir. Bilinen güvenlik açığı kayıtlarını paket sürümleriyle eşleştirir; sürüm yaşı, güncellik ve açıklık ciddiyetini raporlar.
 
-DepGuard, GitHub'daki açık kaynak Python projelerinin kullandığı paketleri analiz ederek bilinen güvenlik açıklarını belirlemeyi ve paketlerin risk göstergelerini karşılaştırmayı amaçlar.
-### Live Demo
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://depguard.streamlit.app/)
+**Geliştirici:** Yağmur Gülseren Çaldaş  
+**Canlı demo:** [Streamlit](https://depguard.streamlit.app/)  
+**Veri analizi:** [Google Colab defteri](https://colab.research.google.com/github/Ywil0d/DepGuard/blob/main/DepGuard_Veri_Analizi.ipynb)
 
-##  Projenin Amacı
+## Kurulum ve çalıştırma
 
-- Python projelerindeki paket ve sürüm bilgilerini toplamak.
-- Paketleri bilinen güvenlik açıklarıyla eşleştirmek.
-- Sürüm eskiliği, açıklık sayısı ve açıklık ciddiyetini karşılaştırmak.
-- Sonuçları tablolar ve grafiklerle anlaşılır biçimde sunmak.
+Python 3.11 veya üzeri ve internet bağlantısı gerekir. Testler Python 3.12 üzerinde doğrulanmıştır.
 
-##  Nasıl Çalışır?
+```bash
+git clone https://github.com/Ywil0d/DepGuard.git
+cd DepGuard
+python -m venv .venv
+```
 
-1. GitHub projelerinin paket dosyaları incelenir.
-2. Paket ve sürüm bilgileri PyPI üzerinden kontrol edilir.
-3. Bilinen güvenlik açıkları OSV.dev üzerinden sorgulanır.
-4. Elde edilen veriler analiz edilerek risk göstergeleri karşılaştırılır.
+Windows PowerShell:
 
-##  Kullanılan Teknolojiler
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-- **Python:** Veri toplama ve analiz
-- **OSV.dev:** Güvenlik açığı kayıtları
-- **PyPI:** Paket ve sürüm bilgileri
-- **Pandas:** Veri işleme
-- **Matplotlib:** Grafik oluşturma
+Linux/macOS:
 
-## UML Diyagramları
+```bash
+source .venv/bin/activate
+```
 
-Aşağıdaki diyagramlar, kodlama aşamasından önce sistemin yapısını ve işleyişini modellemek için hazırlanmıştır.
+Ardından:
 
-### 1. Use Case Diagram
-![Use Case Diagram](docs/uml/use-case-diagram.png)
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-Araştırmacının sistemle yapabileceği işlemleri gösterir: proje seçme, analizi başlatma, karşılaştırma, tablo/grafik oluşturma ve CSV dışa aktarma. GitHub, PyPI ve OSV.dev harici sistemler olarak gösterilmiştir.
+Tarayıcıda http://localhost:8501 adresini açın. GitHub token isteğe bağlıdır; tokenı kaynak koda veya raporlara eklemeyin.
 
-### 2. Activity Diagram
-![Activity Diagram](docs/uml/activity-diagram.png)
+## Kullanım
 
-GitHub projelerinin paketlerinin analiz sürecini gösterir: bağımlılık dosyasının alınması, paketlerin PyPI ve OSV.dev ile kontrolü, risk skorunun hesaplanması ve sonuçların tablo/grafik olarak sunulması. Dosyanın bulunamaması ve açık kaydının olup olmaması karar noktalarıdır.
+- **GitHub Depo Analizi:** GitHub HTTPS adresini veya owner/repo biçimini girerek varsayılan daldaki en fazla 10 desteklenen bağımlılık dosyasını analiz edin.
+- **Dosya Analizi:** requirements.txt veya pyproject.toml dosyası yükleyin.
+- **Advisory Analizi:** GitHub Advisory Database üzerindeki en yeni incelenmiş pip kayıtlarını görüntüleyin.
+- **Araştırma ve Raporlama:** Oturum analizlerini, tablo ve grafikleri inceleyin; CSV, JSON ve PNG çıktıları indirin.
+- **Metodoloji:** Risk göstergesinin formülünü ve sınırlılıkları inceleyin.
 
-### 3. Class Diagram
-![Class Diagram](docs/uml/class-diagram.png)
+## Teknolojiler ve veri kaynakları
 
-Projenin temel sınıflarını gösterir: Project, Package, Vulnerability, RiskScore; veri toplayan GitHubClient, RequirementsParser, PyPIClient ve OSVClient; analiz yapan RiskAnalyzer; çıktı üreten ReportGenerator.
+| Bileşen | İşlev |
+| --- | --- |
+| Python, packaging, tomllib | Bağımlılık bildirimlerini ayrıştırma |
+| requests | HTTP sorguları |
+| GitHub REST API | Depo ve Advisory kayıtları |
+| PyPI JSON API | Sürüm ve yayın tarihi |
+| OSV API | Bilinen güvenlik açıkları |
+| Streamlit | Kullanıcı arayüzü |
+| Pandas, Matplotlib | Veri analizi ve görselleştirme |
+| PyTest, unittest | Otomatik yazılım testleri |
 
-## ⚠️ Dikkat
+## Depo yapısı
 
-DepGuard, bilinmeyen güvenlik açıklarını keşfetmez ve bir paketin kesin olarak saldırıya açık olduğunu kanıtlamaz. Eski sürüm kullanılması tek başına güvenlik açığı olduğu anlamına gelmez. Sonuçlar, kamuya açık güvenlik kayıtlarına dayalı risk göstergeleri olarak değerlendirilmelidir.
+- `app.py`: Streamlit kontrol ve raporlama arayüzü
+- `core/dependency_parser.py`: Paket ve sürüm bilgilerinin ayrıştırılması
+- `core/github_analyzer.py`: Depo adresi ve bağımlılık dosyaları
+- `core/osv_scanner.py`: OSV sorguları, hata ve eksik veri yönetimi
+- `core/research.py`: PyPI bilgileri, tarama ve yinelenen kayıtların birleştirilmesi
+- `core/risk_analyzer.py`: Risk göstergesi ve analiz kapsamı
+- `tests/`: Otomatik testler
+- `docs/`: Metodoloji, UML ve test belgeleri
+- `data/`, `result/`: Araştırma verileri ve örnek çıktılar
 
-##  Proje Durumu
+## Yazılım testi
 
-Bu proje, Araştırma Yöntem ve Teknikleri dersi kapsamında geliştirilen bir araştırma prototipidir. Veri toplama, analiz ve uygulama sonuçları tamamlandıkça belgelenecektir.
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -v
+```
+
+18 Aralık 2026 tarihinde mevcut 16 testin tamamı başarıyla çalıştırılmıştır. Ayrıntılar: [Test sonuçları](docs/test-sonuclari.md). Ağ hataları ve OSV yanıtları kontrollü taklit verilerle test edilir; bu sonuç gerçek ağ hizmetlerinin sürekli erişilebilir olduğunu göstermez.
+
+## Araştırma çıktıları
+
+- [Google Colab](https://colab.research.google.com/github/Ywil0d/DepGuard/blob/main/DepGuard_Veri_Analizi.ipynb)
+- [Örnek veri tablosu](result/kullanilan_veri.csv)
+- [Örnek grafik](result/grafik.png)
+- [Ham Advisory kayıtları](data/advisory_ham.json)
+- [Metodoloji](docs/metodoloji.md)
+
+## UML diyagramları
+
+Aşağıdaki görseller vize dönemindeki tasarımı temsil etmektedir; v2 uygulamasının güncel diyagramları final çalışması kapsamında düzenlenecektir.
+
+- [Use Case](docs/uml/use-case-diagram.png)
+- [Activity](docs/uml/activity-diagram.png)
+- [Class](docs/uml/class-diagram.png)
+
+## Sınırlılıklar
+
+Yalnızca kesin bildirilen paket sürümleri OSV ile sorgulanır. Kurulu ortam, geçişli bağımlılıklar ve ortam işaretçileri çözümlenmez. API hatası veya eksik sürüm açıklık bulunmaması anlamına gelmez. Risk göstergesi Critical=25, High=15, Medium=8 ve Low=3 ağırlıkları ile hesaplanır ve 100'de sınırlandırılır; bilinmeyen ciddiyet ayrı gösterilir. Bu puan resmi CVSS değildir. Sürüm yaşı tek başına güvenlik açığı kanıtı değildir.
