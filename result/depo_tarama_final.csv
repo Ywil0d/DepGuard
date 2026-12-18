@@ -1,0 +1,8 @@
+date,repository,package,version,pypi_status,osv_status,vulnerability_count
+2026-12-18,Ywil0d/DepGuard,pytest,9.2.0,OK,Doğrulandı,0
+2026-12-18,Ywil0d/DepGuard,pytest-cov,7.1.0,OK,Doğrulandı,0
+2026-12-18,Ywil0d/DepGuard,streamlit,1.68.0,OK,Doğrulandı,0
+2026-12-18,Ywil0d/DepGuard,requests,2.34.2,OK,Doğrulandı,0
+2026-12-18,Ywil0d/DepGuard,packaging,26.4,OK,Doğrulandı,0
+2026-12-18,Ywil0d/DepGuard,pandas,2.2.3,OK,Doğrulandı,0
+2026-12-18,Ywil0d/DepGuard,matplotlib,3.10.8,OK,Doğrulandı,0
