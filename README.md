@@ -88,6 +88,7 @@ python -m pytest -v --cov=core --cov=app --cov-report=term-missing
 - [Final ciddiyet grafiği](result/advisory_final.png)
 - [Ham Advisory kayıtları](data/advisory_ham.json)
 - [Metodoloji](docs/metodoloji.md)
+- [Canlı DepGuard depo taraması](result/depo_tarama_final.csv): 7 kesin paket-sürüm kaydı, 7 doğrulandı, OSV 0 bilinen açıklık döndürdü (18 Aralık 2026; geçişli bağımlılıklar dahil değil).
 - [Kapsama JSON raporu](result/coverage.json) · [Gerçek PyTest günlüğü](result/pytest-final.txt)
 
 ![100 Advisory kaydının ciddiyet dağılımı](result/advisory_final.png)
