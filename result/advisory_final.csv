@@ -1,0 +1,101 @@
+﻿ghsa_id,cve_id,ozet,onem,cvss_puani,yayin_tarihi,paketler,etkilenen_surum
+GHSA-v858-xh7w-8jr5,CVE-2026-63634,pympp allows excessive sponsored transaction fees through padded calldata,medium,,2026-11-17 20:04:56+00:00,pympp,< 0.9.1
+GHSA-gfv3-m769-5xm3,CVE-2026-53998,Phoenix: Format String Injection in applyChatTemplate,critical,10.0,2026-11-17 20:02:29+00:00,arize-phoenix,">= 13.0.0, < 15.7.0"
+GHSA-8cgq-x343-p74c,CVE-2026-129301,mail-parser: One hostile attachment aborts `write_attachments()` and silently drops the rest of the batch,medium,6.5,2026-11-16 22:22:13+00:00,mail-parser,">= 4.6.0, < 4.6.3"
+GHSA-xhrq-2mqv-q8wx,CVE-2026-129300,mail-parser: Uncaught `OverflowError` / `OSError` on an out-of-range `Received` date,medium,5.3,2026-11-16 22:20:32+00:00,mail-parser,">= 3.7.0, < 4.6.3"
+GHSA-24mq-4vc6-2prf,CVE-2026-129299,mail-parser: Uncaught exceptions and silent header loss in mail-parser on attacker-controlled input,medium,6.5,2026-11-16 22:12:51+00:00,mail-parser,<= 4.6.1
+GHSA-72px-j8gh-p79x,CVE-2026-129297,mail-parser: Sender IP address spoofing in get_server_ipaddress(),high,7.5,2026-11-16 22:11:54+00:00,mail-parser,<= 4.6.1
+GHSA-r7w7-vpq8-c5vv,CVE-2026-129295,mail-parser is vulnerable to polynomial ReDoS in email header parsing,high,7.5,2026-11-16 22:11:08+00:00,mail-parser,">= 4.2.0, < 4.6.1"
+GHSA-fr3h-cpq2-9496,CVE-2026-129296,mail-parser: Path Traversal vulnerability in attachment extraction,medium,6.5,2026-11-16 22:10:55+00:00,mail-parser,">= 3.8.0, < 4.6.0"
+GHSA-259w-wmqg-fp76,CVE-2026-86046,termux-sync: Arbitrary file write during restore via attacker-controlled manifest source path,high,7.1,2026-11-16 22:09:24+00:00,termux-sync,<= 1.2.3
+GHSA-7mxv-7h3q-9324,CVE-2026-128134,"NLTK dot2img runs Graphviz 'dot' without the trusted-exec chokepoint, enabling local code execution via a writable PATH element",high,7.8,2026-11-16 18:45:51+00:00,nltk,<= 3.10.3
+GHSA-jm3w-gw2p-xjfj,CVE-2026-128124,AIOHTTP: Event loop stall in add_domain() wildcard matching,high,,2026-11-16 14:56:35+00:00,aiohttp,<= 3.14.3
+GHSA-5pv8-vvhc-h7jv,CVE-2026-128125,AIOHTTP: Unbounded cookie storage in client CookieJar,medium,,2026-11-16 14:55:06+00:00,aiohttp,<= 3.14.3
+GHSA-xgw8-8ccx-rmqh,CVE-2026-128126,AIOHTTP: Too many URL-encoded form fields block the event loop,high,,2026-11-16 14:54:10+00:00,aiohttp,<= 3.14.3
+GHSA-24c4-3p7v-29cm,CVE-2026-128127,AIOHTTP: Base64 multipart parts bypass client_max_size,high,7.5,2026-11-16 14:53:12+00:00,aiohttp,<= 3.14.3
+GHSA-3rp8-rxj8-mvjw,CVE-2026-128128,AIOHTTP: WebSocket max_msg_size bypass via integer overflow,high,7.5,2026-11-16 14:52:40+00:00,aiohttp,<= 3.14.3
+GHSA-pw86-h8fm-j323,CVE-2026-128129,AIOHTTP: Unbounded buffering of data received during an upgrade request,high,,2026-11-16 14:52:05+00:00,aiohttp,<= 3.14.3
+GHSA-28qf-cpwq-vmc2,CVE-2026-128130,AIOHTTP: Pure-Python parser request replay and buffer growth behind a declined upgrade,high,8.2,2026-11-16 14:51:53+00:00,aiohttp,<= 3.14.3
+GHSA-h4cc-hm5h-fmm9,CVE-2026-128131,AIOHTTP: Concatenated compressed streams cause excessive CPU use,high,7.5,2026-11-16 14:51:27+00:00,aiohttp,<= 3.14.3
+GHSA-5rmc-48h2-hvcm,CVE-2026-128132,AIOHTTP: WebSocket receive queue limits bypassed by small or compressed messages,high,,2026-11-16 14:51:01+00:00,aiohttp,<= 3.14.3
+GHSA-xmfg-f9cm-w86q,CVE-2026-126302,NLTK: Symlink escape in chat80.sql_query bypasses the pathsec data-root sandbox to read out-of-root SQLite databases,medium,6.5,2026-11-16 14:47:23+00:00,nltk,">= 3.9.4, <= 3.10.3"
+GHSA-59f9-gqg8-mqpj,CVE-2026-126296,NLTK: Path Traversal in save_maxent_params / load_maxent_params Allow Arbitrary File READ/WRITE,medium,,2026-11-16 14:46:25+00:00,nltk,<= 3.10.3
+GHSA-89p3-fcch-88ph,CVE-2026-126299,NLTK: Quadratic-time CPU denial of service in CCG lexicon parser (fromstring) on wide bracket bodies and operator chains,high,7.5,2026-11-14 00:08:50+00:00,nltk,<= 3.10.3
+GHSA-r53h-rw34-8h97,CVE-2026-126298,NLTK: Quadratic-time CPU denial of service in Tree.chomsky_normal_form right-factor binarization via list.pop(0),high,7.5,2026-11-14 00:07:59+00:00,nltk,<= 3.10.3
+GHSA-v8f3-6phw-6mh9,CVE-2026-126297,NLTK: Quadratic-time CPU denial of service in ConllCorpusReader SRL instance builder via nested span rescan,high,7.5,2026-11-14 00:05:57+00:00,nltk,<= 3.10.3
+GHSA-fg9w-wfp5-j933,CVE-2026-126295,"NLTK: BllipParser passes caller-supplied model paths to the bllipparser C extension with no pathsec check, enabling arbitrary read",medium,6.8,2026-11-13 23:20:56+00:00,nltk,">= 3.10.0, <= 3.10.3"
+GHSA-gpwc-27cw-rh9r,CVE-2026-126301,NLTK: Quadratic CPU exhaustion in LegalitySyllableTokenizer.tokenize via unguarded onset reversal loop,medium,5.3,2026-11-13 21:16:34+00:00,nltk,">= 3.6, <= 3.10.3"
+GHSA-ffr9-mgrr-wcvr,CVE-2026-126300,NLTK: Quadratic CPU exhaustion in TreebankWordTokenizer.span_tokenize via list.pop(0) in quote-restore loop,medium,5.3,2026-11-13 21:08:55+00:00,nltk,">= 3.2.5, <= 3.10.3"
+GHSA-8fx7-8jr8-84rv,CVE-2026-126303,NLTK: Unbounded CPU consumption in SteppingRecursiveDescentParser.parse() with ambiguous or self-embedding grammars,high,7.5,2026-11-13 21:02:19+00:00,nltk,<= 3.10.3
+GHSA-qg35-44qx-7vrr,CVE-2026-126304,NLTK: Symlink escape in YCOECorpusReader lets a psd/pos directory symlink read files outside the corpus root within the data sandbox,high,7.5,2026-11-13 20:55:16+00:00,nltk,">= 3.10.0, <= 3.10.3"
+GHSA-5cjw-f85j-cv6r,CVE-2026-126347,Tornado: Open redirect via triple-slash redirect paths,low,3.1,2026-11-13 20:31:22+00:00,tornado,<= 6.6.0
+GHSA-vvf4-9x63-8xvv,CVE-2026-128089,dnspython has excessive memory and CPU use,high,7.5,2026-11-13 20:19:13+00:00,dnspython,< 2.9.2
+GHSA-jv6m-48w5-5rpr,CVE-2026-128079,envd: Host file disclosure through requirements path traversal and TOCTOU,medium,,2026-11-13 18:05:15+00:00,envd,">= 0.3.38, < 1.3.6"
+GHSA-mf5v-w3w3-f6cg,CVE-2026-126360,OpenTelemetry Python API: Denial of service through quadratic-time traceparent parsing,medium,5.3,2026-11-13 16:43:18+00:00,opentelemetry-api,<= 1.45.1
+GHSA-6655-6qjp-jx7x,CVE-2026-126191,Soup Sieve: Exponential ReDoS in selector compilation via \9-run in CSS_ESCAPES/IDENTIFIER,high,7.5,2026-11-13 16:39:43+00:00,soupsieve,<= 2.10
+GHSA-7g44-g9rc-x53w,CVE-2026-126193,Soup Sieve: Uncontrolled recursion in CSS parser lets nested pseudo-class selectors exhaust the Python call stack,medium,5.3,2026-11-13 16:34:59+00:00,soupsieve,">= 0.4, <= 2.10"
+GHSA-w2j9-qh3j-4h63,,Duplicate Advisory: Symlink escape in chat80.sql_query bypasses the pathsec data-root sandbox to read out-of-root SQLite databases,medium,3.3,2026-11-13 12:31:17+00:00,nltk,">= 3.9.4, <= 3.10.3"
+GHSA-rg32-vgf9-927c,,Duplicate Advisory: Quadratic CPU exhaustion in TreebankWordTokenizer.span_tokenize via list.pop(0) in quote-restore loop,medium,5.3,2026-11-13 12:31:17+00:00,nltk,< 3.10.4
+GHSA-7r4r-6ppg-7ff8,,Duplicate Advisory: Symlink escape in YCOECorpusReader lets a psd/pos directory symlink read files outside the corpus root within the data sandbox,high,7.5,2026-11-13 12:31:17+00:00,nltk,< 3.10.4
+GHSA-4hvg-fv5c-9936,,Duplicate Advisory: Unbounded CPU consumption in NLTK SteppingRecursiveDescentParser.parse() with ambiguous or self-embedding grammars,high,7.5,2026-11-13 12:31:17+00:00,nltk,<= 3.10.3
+GHSA-x4p7-2mv3-x7px,,Duplicate Advisory: Quadratic CPU exhaustion in LegalitySyllableTokenizer.tokenize via unguarded onset reversal loop,medium,5.3,2026-11-13 12:31:17+00:00,nltk,< 3.10.4
+GHSA-jh6r-h4rx-2j3w,,Duplicate Advisory: Quadratic-time CPU denial of service in NLTK CCG lexicon parser (fromstring) on wide bracket bodies and operator chains,high,7.5,2026-11-13 12:31:16+00:00,nltk,< 3.10.4
+GHSA-g5wx-957h-f4wj,,Duplicate Advisory: Path Traversal in save_maxent_params / load_maxent_params Allow Arbitrary File READ/WRITE,medium,4.8,2026-11-13 12:31:16+00:00,nltk,< 3.10.4
+GHSA-6665-2vj3-h76r,,Duplicate Advisory: Quadratic-time CPU denial of service in Tree.chomsky_normal_form right-factor binarization via list.pop(0),high,7.5,2026-11-13 12:31:16+00:00,nltk,< 3.10.4
+GHSA-qvhx-rvgc-jhwf,,Duplicate Advisory: Quadratic-time CPU denial of service in ConllCorpusReader SRL instance builder via nested span rescan,high,7.5,2026-11-13 12:31:16+00:00,nltk,< 3.10.4
+GHSA-f7j6-hf97-9v99,,"Duplicate Advisory: BllipParser passes caller-supplied model paths to the bllipparser C extension with no pathsec check, enabling arbitrary read",high,6.8,2026-11-13 12:31:16+00:00,nltk,< 3.10.4
+GHSA-x585-4vv8-2mh2,CVE-2026-100397,Rucio: Unauthenticated administrator impersonation through SSH challenge tokens,critical,9.8,2026-11-13 01:09:54+00:00,rucio,">= 1.14.0.post1, < 35.9.1; >= 36.0.0rc1, < 38.6.1; >= 39.0.0rc1, < 40.4.2; >= 41.0.0rc1, < 41.1.1"
+GHSA-mmhr-3c5m-f64f,CVE-2026-126190,Soup Sieve: Polynomial-time denial of service in the descendant combinator,high,7.5,2026-11-13 00:49:46+00:00,soupsieve,< 4.0.0
+GHSA-4j63-6c4x-wfg4,CVE-2026-126192,Soup Sieve: General sibling combinator inside :has() matches untrusted HTML in quadratic time,medium,,2026-11-13 00:45:18+00:00,soupsieve,<= 2.9.2
+GHSA-wqgw-9xfh-qf2g,CVE-2026-128066,Pillow: Memory DoS in TIFF and EXIF IFD parsing via overlapping tag data,medium,,2026-11-12 23:35:39+00:00,Pillow,<= 12.3.0
+GHSA-xcvg-w56q-r89m,CVE-2026-128067,Pillow: Heap buffer overflow saving TIFF with libtiff when tags override image size,high,,2026-11-12 23:34:43+00:00,Pillow,<= 12.3.0
+GHSA-8v59-qmwv-4p6q,CVE-2026-125123,compose-lint: File paths embedded in pull requests can inject CI workflow commands through command-line error messages ,low,,2026-11-10 21:58:53+00:00,compose-lint,= 0.31.0
+GHSA-hr4h-4c45-v4q4,CVE-2026-125122,compose-lint: Text in a pull request can issue CI workflow commands through JSON and SARIF output on stdout,low,,2026-11-10 21:40:50+00:00,compose-lint,= 0.31.0
+GHSA-r7j4-crjv-h467,CVE-2026-125121,compose-lint: Text in a pull request can still issue CI workflow commands through compose-lint 0.31.0's output,medium,,2026-11-10 18:28:35+00:00,compose-lint,">= 0.31.0, < 0.32.0"
+GHSA-p623-mxf7-qxjm,CVE-2026-123364,OctoPrint: Stored XSS via saved connection parameters,low,,2026-11-10 15:57:29+00:00,OctoPrint,">= 2.0.0rc1, <= 2.0.0rc6"
+GHSA-rm8w-w798-g545,CVE-2026-123796,compose-lint: Incomplete fix for GHSA-jf3h-8jvx-vcrg: a run stopped at the finding limit quotes a secret from a CI-generated `.env`,low,,2026-11-10 15:57:22+00:00,compose-lint; tmatens/compose-lint,= 0.32.0; = 0.32.0
+GHSA-3hch-x692-6qj3,CVE-2026-103002,GPUStack: Missing authorization on several cluster and resource endpoints allows cross-user access and cluster takeover,high,8.8,2026-11-10 15:57:20+00:00,gpustack,">= 2.2.0, < 2.2.2"
+GHSA-2h4w-29cv-2cmv,CVE-2026-113663,"AG2: Newline injection in SandboxShellTool bypasses allowed=[...] and readonly=True, enabling arbitrary command execution",high,8.8,2026-11-10 15:57:17+00:00,ag2; autogen,">= 0.13.2, < 1.1.1; >= 0.13.2, <= 0.14.1"
+GHSA-62m9-f875-rqw6,CVE-2026-102894,"GPUStack: SAML callback trusts an unverified SAMLResponse, allowing authentication bypass and account takeover",critical,9.1,2026-11-10 15:57:15+00:00,gpustack,">= 0.7.1, < 2.2.2"
+GHSA-whr6-fgpq-fpv9,CVE-2026-123373,compose-lint: A committed symlink makes compose-lint quote a file from outside the project into its output,low,,2026-11-10 15:57:10+00:00,compose-lint; tmatens/compose-lint,">= 0.2.0, <= 0.24.0; >= 0.2.0, <= 0.24.0"
+GHSA-88f4-frh5-gmcr,CVE-2026-123371,"compose-lint: A `.compose-lint.yml` symlinked outside the project is read, and a parse error quotes part of the target",low,,2026-11-10 15:57:07+00:00,compose-lint; tmatens/compose-lint,">= 0.2.0, <= 0.31.0; >= 0.2.0, <= 0.31.0"
+GHSA-jf3h-8jvx-vcrg,CVE-2026-123372,compose-lint: A pull request can make compose-lint quote a secret from a CI-generated `.env` into its findings,low,,2026-11-10 15:57:05+00:00,compose-lint; tmatens/compose-lint,">= 0.22.0, <= 0.31.0; >= 0.22.0, <= 0.31.0"
+GHSA-65v8-q222-64xx,CVE-2026-123370,"compose-lint: `fix --apply` can delete a line the user did not select, including a security setting",medium,,2026-11-10 15:57:02+00:00,compose-lint,">= 0.9.0, <= 0.17.0"
+GHSA-6f4g-xm8v-pgv6,CVE-2026-123369,compose-lint: Compose file text can issue GitHub Actions workflow commands through the compose-lint Action,medium,4.3,2026-11-10 15:56:59+00:00,compose-lint; tmatens/compose-lint,">= 0.2.0, <= 0.30.0; <= 0.30.0"
+GHSA-6wcv-rj3c-mhv3,CVE-2026-123368,compose-lint: .env read through a symlink outside the project can expose the CI job's environment,low,3.1,2026-11-10 15:56:56+00:00,compose-lint; tmatens/compose-lint,">= 0.22.0, <= 0.30.0; >= 0.22.0, <= 0.30.0"
+GHSA-gcwf-c25f-p9rv,CVE-2026-77433,Kiwi TCMS account confirmation open redirect through protocol-relative URLs,medium,6.1,2026-11-09 23:24:14+00:00,kiwitcms,<= 12.4
+GHSA-85gg-2gfq-q95m,CVE-2026-87008,Code Graph RAG structural tools follow out-of-root symlinks,high,7.1,2026-11-09 22:16:41+00:00,code-graph-rag,<= 0.0.586
+GHSA-gj9m-f8ph-pmhr,CVE-2026-102895,GPUStack: Authentication bypass via trusted loopback source (reverse-proxy TCP peer or X-GPUStack-Real-IP header) grants unauthenticated admin,critical,9.8,2026-11-09 22:15:27+00:00,gpustack,< 2.2.0
+GHSA-cp25-j9x5-p5xm,CVE-2026-103022,Urwid: handle_short_request() crashes on non-ASCII POST body (UnicodeEncodeError DoS),medium,5.3,2026-11-09 22:05:06+00:00,urwid,<= 4.0.6
+GHSA-9vhv-g5hf-m7m7,CVE-2026-102610,fast-agent: `fast-agent serve` binds HTTP to 0.0.0.0 with no authentication by default; with --shell this is unauthenticated remote command execution,medium,6.4,2026-11-09 22:01:34+00:00,fast-agent-mcp,<= 0.7.20
+GHSA-f42p-wjw5-97qh,CVE-2026-102289,zizmor: Debug logging prints available GitHub credentials in cleartext,high,,2026-11-09 21:56:25+00:00,zizmor,= 1.27.0
+GHSA-vvr2-h2jp-838m,CVE-2026-77604,Code Graph RAG: MCP paginated read_file path traversal / arbitrary file read,high,7.5,2026-11-09 21:21:32+00:00,code-graph-rag,< 0.0.345
+GHSA-p2mm-64f6-gmpp,CVE-2026-63471,fastapi-code-generator: Import-time RCE via route path -> unescaped @app.get('...') decorator,critical,,2026-11-09 19:48:08+00:00,fastapi-code-generator,< 0.8.1
+GHSA-6xmv-cjr5-w3q8,CVE-2026-63469,"fastapi-code-generator: Import-time RCE via response status-code key -> unescaped @app.get(..., responses={...}) dict",critical,,2026-11-09 19:46:27+00:00,fastapi-code-generator,< 0.8.1
+GHSA-h667-4jj2-cgv4,CVE-2026-63470,fastapi-code-generator: Call-time RCE via operation summary -> unescaped route-handler docstring,critical,,2026-11-09 18:50:00+00:00,fastapi-code-generator,< 0.8.1
+GHSA-w7qv-268h-9h3f,CVE-2026-63417,Logging Redactor: PII data in str/repr of non primitive objects was not being redacted,high,,2026-11-09 18:15:18+00:00,loggingredactor,< 0.0.7
+GHSA-r4hm-p9f9-fj9v,CVE-2026-55649,GeoNode has Stored XSS in Documents metadata abstract field,medium,6.3,2026-11-06 19:50:34+00:00,GeoNode,< 5.0.3
+GHSA-fqpv-mq26-pr4j,CVE-2026-46429,GeoNode has Unrestricted File Upload,medium,5.5,2026-11-06 19:41:23+00:00,GeoNode,<= 5.0.2
+GHSA-9fpx-fr6j-2vh6,CVE-2026-33050,GeoNode has OS command injection via uploaded file layer name,high,8.8,2026-11-06 19:39:38+00:00,GeoNode,< 5.1.0
+GHSA-64vx-6h2c-rjh7,CVE-2026-61536,Banks: Unsafe importlib.import_module of attacker-controlled Tool.import_path in CompletionExtension allows RCE,high,7.5,2026-11-05 17:51:02+00:00,banks,<= 2.4.2
+GHSA-gh9r-c94j-cmp5,CVE-2026-115878,Stanza: RCE via pickle deserialization in the lemmatizer,high,7.8,2026-11-03 20:29:16+00:00,stanza,= 1.14.0
+GHSA-5849-834g-hvw5,CVE-2026-119203,pypdf has possible infinite loop when hitting EOF in standard xref table during trailer search,high,,2026-10-30 23:13:16+00:00,pypdf,< 6.21.4
+GHSA-cggf-277g-3q54,CVE-2026-119204,pypdf has possible large memory usage when parsing page tree,high,,2026-10-30 23:13:01+00:00,pypdf,< 6.21.4
+GHSA-mfr5-77xh-9j7h,CVE-2026-119205,pypdf has possible infinite loop when cloning dictionaries,high,,2026-10-30 23:12:20+00:00,pypdf,< 6.21.4
+GHSA-c73q-w75p-j82v,CVE-2026-116672,Authlib RFC 7592 examples omit registration-access-token client binding,high,8.8,2026-10-30 23:09:04+00:00,Authlib,">= 0.15, <= 1.9.0"
+GHSA-42gh-23hr-vphw,CVE-2026-119206,pypdf has possible long runtimes when retrieving page labels,high,,2026-10-30 23:08:55+00:00,pypdf,< 6.21.3
+GHSA-4vqv-7265-gm2w,CVE-2026-119207,pypdf has possible large memory usage for exceptions in strict mode,high,,2026-10-30 23:08:39+00:00,pypdf,< 6.21.3
+GHSA-62m5-6wh8-28x7,CVE-2026-119208,pypdf has possible long runtimes/large memory usage for encrypted PDF files,high,,2026-10-30 23:08:24+00:00,pypdf,< 6.21.3
+GHSA-x3rh-gjgm-fmqc,CVE-2026-119209,pypdf has possible large memory usage when parsing cross-reference streams,high,,2026-10-30 23:07:28+00:00,pypdf,< 6.21.3
+GHSA-2qm8-x737-gmw5,CVE-2026-119196,pyasn1 has quadratic CPU consumption in constructed BIT STRING decoding,high,7.5,2026-10-30 23:07:04+00:00,pyasn1,<= 0.6.4
+GHSA-mm57-4v3p-rchx,CVE-2026-119197,pyasn1 has quadratic-complexity denial of service in binary REAL decoding,high,7.5,2026-10-30 23:06:46+00:00,pyasn1,<= 0.6.4
+GHSA-9m75-vc3g-4x39,CVE-2026-119195,pyasn1 has quadratic-time denial of service in constructed string and indefinite-length ANY decoding,high,7.5,2026-10-30 23:03:51+00:00,pyasn1,<= 0.6.4
+GHSA-fm9c-5rcf-2q5p,CVE-2026-119194,pyasn1 has quadratic CPU use in schemaless BER/CER/DER container decoding,high,7.5,2026-10-30 23:03:37+00:00,pyasn1,">= 0.3.3, < 0.6.5"
+GHSA-mpqx-q82w-9x46,CVE-2026-119286,GraphQL-core has denial of service via memory leak in aborted validations,high,7.5,2026-10-30 22:58:31+00:00,graphql-core,">= 3.3.0a3, < 3.3.1"
+GHSA-7984-qgvg-3j9c,CVE-2026-118669,OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client,high,,2026-10-30 22:58:16+00:00,oauthlib,< 4.0.0
+GHSA-9gh4-xw24-9xh5,CVE-2026-116677,OpenWISP Controller CA CRL REST API does not scope requests to managed organizations,medium,,2026-10-30 22:58:10+00:00,openwisp-controller,">= 1.0.0, < 1.3.2"
+GHSA-9pg5-8c7x-5hfx,CVE-2026-119284,joserfc: Compact JWS size guard allocates attacker-controlled segments before rejection,medium,,2026-10-30 14:54:25+00:00,joserfc,< 1.7.6
+GHSA-jpxq-7h8p-2q76,CVE-2026-119283,joserfc: Unbounded JWE General JSON `recipients` Array Leads to CPU Exhaustion (DoS) via Repeated RSA Private-Key Decryption,high,7.5,2026-10-30 14:54:20+00:00,joserfc,< 1.7.5
+GHSA-vpp8-g58w-m8mp,,Twisted: Unauthenticated Remote Denial of Service in the Twisted HTTP/2 Server via Rapid Stream Reset,high,7.5,2026-10-29 16:41:06+00:00,Twisted,<= 26.4.0
+GHSA-26mh-57q7-jfvr,CVE-2026-61438,PraisonAI vulnerable to Remote Code Execution via Broken AST Sandbox,high,7.3,2026-10-29 16:34:26+00:00,praisonai,< 4.6.78
+GHSA-r4j5-9xpp-3985,CVE-2026-115927,Tornado: Event loop blocking and excess memory use from chunked bodies with many small chunks,medium,5.3,2026-10-28 22:43:50+00:00,tornado,< 6.6

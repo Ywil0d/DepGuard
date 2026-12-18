@@ -1,5 +1,6 @@
 import json
 from io import BytesIO
+from pathlib import Path
 import matplotlib.pyplot as plt
 from datetime import datetime,timezone
 import pandas as pd
@@ -10,27 +11,53 @@ from core.research import collect_packages,scan_packages
 from core.risk_analyzer import calculate_risk_metrics
 
 st.set_page_config(page_title='DepGuard | Security Research',page_icon='🛡️',layout='wide')
-st.markdown('''<style>.block-container{max-width:1350px;padding-top:2rem} [data-testid="stMetric"]{border:1px solid #334155;border-radius:12px;padding:15px} </style>''',unsafe_allow_html=True)
+st.markdown('''<style>
+.block-container{max-width:1350px;padding-top:2rem}
+[data-testid="stMetric"]{border:1px solid #64748b55;border-radius:12px;padding:16px}
+.dg-hero{background:linear-gradient(115deg,#0b2035,#154f55);padding:30px;border-radius:18px;color:#f1f5f9;margin:0 0 24px}
+.dg-hero h1{font-size:2rem;color:#fff;margin:0 0 12px;padding:0}
+.dg-hero p{color:#dce9ed;margin:0;max-width:720px}
+</style>''',unsafe_allow_html=True)
 st.sidebar.title('🛡️ DepGuard')
 st.sidebar.caption('DEPENDENCY SECURITY / RESEARCH')
-page=st.sidebar.radio('Çalışma alanı',['Genel Bakış','GitHub Depo Analizi','Dosya Analizi','Advisory Analizi','Araştırma ve Raporlama','Metodoloji'])
-token=st.sidebar.text_input('GitHub token (isteğe bağlı)',type='password')
-st.sidebar.caption('Token yalnızca GitHub isteklerinde kullanılır; raporlara eklenmez.')
-st.sidebar.caption('v2.0 • Araştırma prototipi')
+PAGES=['Genel Bakış','GitHub Depo Analizi','Dosya Analizi','Advisory Analizi','Araştırma ve Raporlama','Metodoloji']
+if 'page' not in st.session_state: st.session_state.page=PAGES[0]
+page=st.sidebar.radio('Çalışma alanı',PAGES,key='page')
+st.sidebar.caption('v2.1 • Araştırma prototipi')
+st.sidebar.caption('Herkese açık GitHub verileri • Token gerekmez')
+
+def navigate(destination):
+    st.session_state.page=destination
+
+def snapshot():
+    return json.loads((Path(__file__).parent/'data'/'advisory_ham.json').read_text(encoding='utf-8'))
+
+def github_error(exc):
+    response=getattr(exc,'response',None)
+    code=response.status_code if response is not None else None
+    if code==401: return 'GitHub isteği yetkilendirilemedi. Herkese açık bir depo ile yeniden deneyin.'
+    if code==404: return 'Depo bulunamadı veya herkese açık değil. Adresi kontrol edin.'
+    if code in (403,429): return 'GitHub erişim/istek sınırına ulaşıldı. Bir süre sonra tekrar deneyin veya kayıtlı veriyi kullanın.'
+    return str(exc)
+
+@st.cache_data(ttl=900,show_spinner=False)
+def public_files(owner,name):
+    return fetch_dependency_files(owner,name)
+
 if 'history' not in st.session_state: st.session_state.history=[]
 
 def table(rows):
     return pd.DataFrame([{k:v for k,v in r.items() if k not in ('vulns','error')} | {'vulnerability_count':len(r['vulns']) if r['status']=='Doğrulandı' else None} for r in rows])
 
-def run(files,label):
+def run(files,label,kind):
     try:
         packages=collect_packages(files)
         if not packages: st.warning('Desteklenen bağımlılık bildirimi bulunamadı.');return
         if len(packages)>150: st.error('150 bildirim sınırı aşıldı. Daha küçük bir dosya seçin.');return
         bar=st.progress(0,text='Analiz başlıyor...')
         rows=scan_packages(packages,lambda i,n:bar.progress(i/n,text=f'{i}/{n} bildirim işlendi'))
-        bar.empty();st.session_state.history.append({'label':label,'rows':rows,'files':list(files),'date':datetime.now(timezone.utc).isoformat()});st.success('Analiz tamamlandı; kapsamı aşağıda kontrol edin.')
-    except (ValueError,TypeError,requests.RequestException) as e: st.error(f'Analiz gerçekleştirilemedi: {e}')
+        bar.empty();st.session_state.history.append({'label':label,'kind':kind,'rows':rows,'files':list(files),'date':datetime.now(timezone.utc).isoformat()});st.success('Analiz tamamlandı; kapsamı aşağıda kontrol edin.')
+    except (ValueError,TypeError,KeyError,requests.RequestException) as e: st.error(f'Analiz gerçekleştirilemedi: {e}')
 
 def chart_png(values):
     fig,ax=plt.subplots(figsize=(7,4));values.plot.bar(ax=ax);ax.set_ylabel("Kayıt sayısı");fig.tight_layout();buf=BytesIO();fig.savefig(buf,format="png",dpi=180);plt.close(fig);return buf.getvalue()
@@ -58,42 +85,75 @@ def render(record):
     else: st.info('Gösterilecek kayıt yok; kapsamı kontrol edin.')
     a,b=st.columns(2);a.download_button('Paket CSV',df.to_csv(index=False).encode('utf-8-sig'),'depguard_packages.csv','text/csv');b.download_button('Analiz JSON',json.dumps(record,ensure_ascii=False,indent=2),'depguard_scan.json','application/json')
 
-st.title(page)
+if page!='Genel Bakış': st.title(page)
 if page=='Genel Bakış':
-    st.markdown('**Python bağımlılıklarının bilinen güvenlik açıklarını ve sürüm yaşlarını inceleyin.**')
-    a,b,c=st.columns(3);a.metric('Oturum analizleri',len(st.session_state.history));b.metric('Veri kaynakları',3);c.metric('Analiz türleri',3)
-    st.info('Sol menüden GitHub deposu, bağımlılık dosyası veya Advisory araştırması seçin.')
-    st.caption('Bu araç kurulu ortamı veya geçişli bağımlılıkları doğrulamaz.')
-    if st.session_state.history: render(st.session_state.history[-1])
+    st.markdown('<div class="dg-hero"><h1>DepGuard | Bağımlılık güvenliği</h1><p>Python projelerindeki bildirilen paket sürümlerini inceleyin, bilinen açıklıkları tespit edin ve araştırma sonuçlarını karşılaştırın.</p></div>',unsafe_allow_html=True)
+    history=st.session_state.history
+    total=sum(len(r['rows']) for r in history)
+    checked=sum(calculate_risk_metrics(r['rows'])['checked_count'] for r in history)
+    a,b,c=st.columns(3)
+    a.metric('Oturum analizleri',len(history))
+    b.metric('İncelenen paket-sürüm',total)
+    c.metric('OSV ile doğrulanan',checked)
+    st.subheader('Analiz başlat')
+    for col,title,desc,dest in zip(st.columns(3),['GitHub deposu','Bağımlılık dosyası','Advisory araştırması'],['Herkese açık bir deponun bağımlılıklarını tara.','requirements.txt veya pyproject.toml yükle.','Gerçek güvenlik kayıtlarını incele ve karşılaştır.'],PAGES[1:4]):
+        with col:
+            st.markdown('**'+title+'**')
+            st.write(desc)
+            st.button('Aç: '+title,on_click=navigate,args=(dest,),use_container_width=True)
+    st.divider()
+    st.subheader('Kayıtlı araştırma verisi')
+    st.caption('GitHub deposunda saklanan Advisory veri kümesi; canlı sorgu veya kullanıcının paket analizi değildir.')
+    try:
+        raw=snapshot()
+        counts=pd.Series([str(v.get('severity') or 'unknown').lower() for v in raw]).value_counts()
+        scores=pd.to_numeric(pd.Series([(v.get('cvss') or {}).get('score') for v in raw]),errors='coerce')
+        a,b,c=st.columns(3)
+        a.metric('Advisory kaydı',len(raw));b.metric('Ortalama CVSS',f'{scores.mean():.2f}' if scores.notna().any() else '—');c.metric('Eksik CVSS',int(scores.isna().sum()))
+        st.bar_chart(counts.rename('Kayıt sayısı'))
+    except (OSError,ValueError,TypeError): st.info('Kayıtlı veri okunamadı.')
+    st.subheader('Son analizler')
+    if history:
+        st.dataframe(pd.DataFrame([{'Analiz':r['label'],'Tarih (UTC)':r['date'],'Paket':len(r['rows']),'Kapsam':calculate_risk_metrics(r['rows'])['assessment']} for r in history[::-1]]),hide_index=True)
+        st.button('Raporları aç',on_click=navigate,args=('Araştırma ve Raporlama',))
+    else: st.info('Henüz analiz yapılmadı. Yukarıdan bir analiz türü seçin.')
+    st.caption('Veri kaynakları: GitHub Advisory / REST API, PyPI ve OSV. Sonuçlar yalnızca bildirilen doğrudan bağımlılıkları kapsar.')
 elif page=='GitHub Depo Analizi':
     repo=st.text_input('GitHub depo adresi',placeholder='owner/repo')
     if st.button('Depoyu analiz et',type='primary'):
         try:
-            owner,name=parse_repo_url(repo);files=fetch_dependency_files(owner,name,token or None)
+            owner,name=parse_repo_url(repo);files=public_files(owner,name)
             if not files: st.warning('Desteklenen dosya bulunamadı.')
-            else: run(files,f'{owner}/{name}')
-        except (ValueError,requests.RequestException,KeyError) as e: st.error(f'Depo alınamadı: {e}')
+            else: run(files,f'{owner}/{name}','github')
+        except (ValueError,requests.RequestException,KeyError) as e: st.error(f'Depo alınamadı: {github_error(e)}')
     st.caption('Varsayılan dalda en fazla 10 requirements.txt veya pyproject.toml dosyası taranır.')
-    if st.session_state.history: render(st.session_state.history[-1])
+    records=[r for r in st.session_state.history if r.get('kind')=='github']
+    if records: render(records[-1])
 elif page=='Dosya Analizi':
     files=st.file_uploader('Bağımlılık dosyalarını yükle',type=['txt','toml'],accept_multiple_files=True)
     if st.button('Dosyaları analiz et',type='primary'):
         try:
             if not files: st.warning('Dosya seçin.')
             elif any(f.name not in ('requirements.txt','pyproject.toml') for f in files): st.error('Yalnızca requirements.txt ve pyproject.toml desteklenir.')
-            else: run({f.name:f.getvalue().decode('utf-8-sig') for f in files},'Dosya analizi')
+            elif len({f.name for f in files})!=len(files): st.error('Aynı adlı birden fazla dosya yüklemeyin.')
+            else: run({f.name:f.getvalue().decode('utf-8-sig') for f in files},'Dosya analizi','file')
         except UnicodeError: st.error('UTF-8 dosyası yükleyin.')
-    if st.session_state.history: render(st.session_state.history[-1])
+    records=[r for r in st.session_state.history if r.get('kind')=='file']
+    if records: render(records[-1])
 elif page=='Advisory Analizi':
     count=st.slider('En yeni incelenmiş pip kayıtları',10,100,50,10)
-    if st.button('Verileri getir',type='primary'):
+    live,offline=st.columns(2)
+    if offline.button('Kayıtlı veri kümesini aç'):
+        try:
+            st.session_state.advisory=snapshot()[:count];st.session_state.advisory_time='Depodaki kayıtlı veri (canlı değil)'
+        except (OSError,ValueError) as e: st.error(f'Kayıtlı veri okunamadı: {e}')
+    if live.button('Canlı verileri getir',type='primary'):
         try:
             headers={'Accept':'application/vnd.github+json','User-Agent':'DepGuard'}
-            if token: headers['Authorization']=f'Bearer {token}'
-            r=requests.get('https://api.github.com/advisories',params={'ecosystem':'pip','type':'reviewed','per_page':count,'sort':'published','direction':'desc'},headers=headers,timeout=25);r.raise_for_status();st.session_state.advisory=r.json();st.session_state.advisory_time=datetime.now(timezone.utc).isoformat()
-        except (requests.RequestException,ValueError) as e: st.error(f'Advisory sorgusu başarısız: {e}')
+            r=requests.get('https://api.github.com/advisories',params={'ecosystem':'pip','type':'reviewed','per_page':count,'sort':'published','direction':'desc'},headers=headers,timeout=25);r.raise_for_status();st.session_state.advisory=r.json();st.session_state.advisory_time='Canlı sorgu • UTC: '+datetime.now(timezone.utc).isoformat()
+        except (requests.RequestException,ValueError) as e: st.error(f'Advisory sorgusu başarısız: {github_error(e)} Kayıtlı veri kümesini açabilirsiniz.')
     if 'advisory' in st.session_state:
-        raw=st.session_state.advisory;st.caption('UTC: '+st.session_state.advisory_time)
+        raw=st.session_state.advisory;st.caption(st.session_state.advisory_time)
         df=pd.DataFrame([{'id':v.get('ghsa_id'),'cve':v.get('cve_id'),'summary':v.get('summary'),'severity':v.get('severity') or 'unknown','cvss':(v.get('cvss') or {}).get('score'),'published':v.get('published_at'),'packages':'; '.join(sorted({x.get('package',{}).get('name','') for x in v.get('vulnerabilities',[])}))} for v in raw],columns=['id','cve','summary','severity','cvss','published','packages'])
         df['cvss']=pd.to_numeric(df.cvss,errors='coerce');a,b,c=st.columns(3);a.metric('Kayıt',len(df));b.metric('Ortalama CVSS',f'{df.cvss.mean():.2f}' if df.cvss.notna().any() else '—');c.metric('Eksik CVSS',int(df.cvss.isna().sum()));st.bar_chart(df.severity.value_counts());st.dataframe(df,hide_index=True);st.download_button('Advisory CSV',df.to_csv(index=False).encode('utf-8-sig'),'advisory.csv');st.download_button('Ham JSON',json.dumps(raw,ensure_ascii=False,indent=2),'advisory.json')
         st.download_button('Advisory grafiği (PNG)',chart_png(df.severity.value_counts()) if not df.empty else chart_png(pd.Series({'Kayıt yok':0})),'advisory.png','image/png')
@@ -103,4 +163,23 @@ elif page=='Araştırma ve Raporlama':
     else:
         history=st.session_state.history;idx=st.selectbox('Analiz seç',range(len(history)),format_func=lambda i:f"{history[i]['label']} • {history[i]['date']}");render(history[idx]);st.download_button('Tüm oturum verisi (JSON)',json.dumps(history,ensure_ascii=False,indent=2),'depguard_research.json')
 else:
-    st.markdown('''### Yöntem\nNicel, betimsel ve karşılaştırmalı analiz. GitHub bağımlılık bildirimleri, PyPI sürüm yayın tarihleri ve OSV sürüm sorguları kullanılır.\n### Risk göstergesi\nCritical 25, High 15, Medium 8, Low 3; toplam en fazla 100. Bilinmeyen ciddiyet puana katılmaz; ayrı gösterilir. Bu resmi CVSS değildir.\n### Sınırlılıklar\nKesin bildirilmeyen sürümler taranmaz. Bildirilen sürüm kurulu sürüm değildir; ortam işaretçileri çalıştırılmaz. Sadece doğrudan bildirilen bağımlılıklar kapsanır. API başarısızlığı açık yok anlamına gelmez. Sürüm yaşı riskin kanıtı değildir. Kayıt sayıları paket-sürüm başına OSV kimliklerini ifade eder; farklı kimliklerdeki eş anlamlı kayıtlar birleştirilmez. Sonuçlar oturum boyunca tutulur; kalıcı saklama için dışa aktarın.''')
+    st.markdown('''### Araştırma yöntemi
+Nicel, betimsel ve karşılaştırmalı analiz. DepGuard GitHub veya yüklenen dosyalardan Python paket bildirimlerini çıkarır. PyPI üzerinden sürüm bilgisi ve yayın tarihini, OSV üzerinden kesin sürüme ait bilinen güvenlik açıklarını sorgular.
+### Analiz akışı
+1. Depo veya bağımlılık dosyası seçilir.
+2. Paket adları ve sürüm kısıtları ayrıştırılır; yinelenen bildirimler birleştirilir.
+3. Kesin sürümler OSV ile sorgulanır; API hataları ve belirsiz sürümler ayrı işaretlenir.
+4. Risk göstergesi, kapsam, tablolar ve grafikler üretilir.
+5. Sonuçlar CSV, JSON veya PNG olarak dışa aktarılır.
+### Risk göstergesi''')
+    st.table(pd.DataFrame({'Ciddiyet':['Critical','High','Medium','Low','Unknown'],'Ağırlık':[25,15,8,3,0]}))
+    st.latex(r'R=\min(100,25C+15H+8M+3L)')
+    st.markdown('Bilinmeyen ciddiyet puana katılmaz, ayrı raporlanır. Bu gösterge resmi CVSS değildir.')
+    st.subheader('Sınırlılıklar')
+    st.markdown('''- Kesin bildirilmeyen sürümler OSV ile sorgulanmaz; bildirilen sürüm kurulu sürüm değildir.
+- Ortam işaretçileri ve geçişli bağımlılıklar çözümlenmez; dosya sayısı en fazla 10, bildirim sayısı en fazla 150.
+- API başarısızlığı açık yok anlamına gelmez. Sürüm yaşının güvenlik açığıyla eş anlamlı olduğu varsayılmaz.
+- OSV kimlikleri paket-sürüm başına sayılır; farklı kimliklere sahip eş anlamlı kayıtlar birleştirilmez.
+- Advisory veri kümesi bir seçkidir; tüm pip ekosistemini temsil etmez.
+- Sonuçlar oturum boyunca tutulur; kalıcı saklama için dışa aktarın.''')
+    st.markdown('[GitHub kaynak kodları](https://github.com/Ywil0d/DepGuard) · [Araştırma defteri](https://colab.research.google.com/github/Ywil0d/DepGuard/blob/main/DepGuard_Veri_Analizi.ipynb)')

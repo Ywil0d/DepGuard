@@ -8,7 +8,16 @@ def collect_packages(files):
     result={}
     for path,content in files.items():
         parser=parse_pyproject_toml if path.endswith('pyproject.toml') else parse_requirements_txt
-        for row in parser(content):
+        for declaration in parser(content):
+            # Normalize legacy parser outputs before using the v2 schema.
+            row=dict(declaration)
+            row['is_pinned']=bool(row.get('is_pinned', False))
+            if not row['is_pinned'] or not row.get('version'):
+                row['version']='Unknown'
+                row['is_pinned']=False
+            row.setdefault('constraint', '==' + row['version'] if row['is_pinned'] else '')
+            row.setdefault('marker', '')
+            row.setdefault('note', 'Bildirilen kesin sürüm' if row['is_pinned'] else 'Kesin sürüm bilinmiyor')
             key=(row['name'],row['version'],row['constraint'],row['marker'])
             if key not in result: result[key]={**row,'source':path}
             elif path not in result[key]['source'].split('; '): result[key]['source']+='; '+path

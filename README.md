@@ -1,4 +1,4 @@
-# DepGuard v2.0 — Açık Kaynak Yazılımlarda Güvenlik Açığı Tespiti ve Risk Analizi
+# DepGuard v2.1 — Açık Kaynak Yazılımlarda Güvenlik Açığı Tespiti ve Risk Analizi
 
 DepGuard, açık kaynak Python projelerindeki doğrudan bildirilen bağımlılıkları inceleyen bir araştırma prototipidir. Bilinen güvenlik açığı kayıtlarını paket sürümleriyle eşleştirir; sürüm yaşı, güncellik ve açıklık ciddiyetini raporlar.
 
@@ -35,7 +35,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Tarayıcıda http://localhost:8501 adresini açın. GitHub token isteğe bağlıdır; tokenı kaynak koda veya raporlara eklemeyin.
+Tarayıcıda http://localhost:8501 adresini açın. Herkese açık GitHub depolarında token gerekmez. GitHub anonim istek sınırı (IP başına uygulanabilir) aşıldığında uygulama anlaşılır uyarı verir; Advisory ekranında kayıtlı örneklem açılabilir.
 
 ## Kullanım
 
@@ -77,13 +77,13 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -v
 ```
 
-18 Aralık 2026 tarihinde mevcut 16 testin tamamı başarıyla çalıştırılmıştır. Ayrıntılar: [Test sonuçları](docs/test-sonuclari.md). Ağ hataları ve OSV yanıtları kontrollü taklit verilerle test edilir; bu sonuç gerçek ağ hizmetlerinin sürekli erişilebilir olduğunu göstermez.
+18 Aralık 2026 tarihinde 24 otomatik test başarıyla çalıştırılmıştır. Dosya yükleme, arayüz gezinmesi, eski ayrıştırıcı veri biçimi ve tokensız GitHub sorgusu için regresyon testleri eklenmiştir. Ayrıntılar: [Test sonuçları](docs/test-sonuclari.md). Ağ hataları ve OSV yanıtları kontrollü taklit verilerle test edilir; bu sonuç gerçek ağ hizmetlerinin sürekli erişilebilir olduğunu göstermez.
 
 ## Araştırma çıktıları
 
 - [Google Colab](https://colab.research.google.com/github/Ywil0d/DepGuard/blob/main/DepGuard_Veri_Analizi.ipynb)
-- [Örnek veri tablosu](result/kullanilan_veri.csv)
-- [Örnek grafik](result/grafik.png)
+- [Final araştırma veri tablosu](result/advisory_final.csv)
+- [Final ciddiyet grafiği](result/advisory_final.png)
 - [Ham Advisory kayıtları](data/advisory_ham.json)
 - [Metodoloji](docs/metodoloji.md)
 

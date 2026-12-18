@@ -12,9 +12,8 @@ def parse_repo_url(value):
     if not re.fullmatch(r'[A-Za-z0-9-]+/[A-Za-z0-9_.-]+',value): raise ValueError('Depo biçimi: owner/repo')
     return tuple(value.split('/'))
 
-def fetch_dependency_files(owner,repo,token=None):
+def fetch_dependency_files(owner,repo):
     headers={'Accept':'application/vnd.github+json','User-Agent':'DepGuard'}
-    if token: headers['Authorization']=f'Bearer {token}'
     base=f'https://api.github.com/repos/{owner}/{repo}'
     r=requests.get(base,headers=headers,timeout=15);r.raise_for_status()
     branch=r.json()['default_branch']
