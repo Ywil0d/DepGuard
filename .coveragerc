@@ -1,0 +1,14 @@
+[run]
+branch = True
+omit =
+    tests/*
+    utils/*
+    .venv/*
+    */tests/*
+    */utils/*
+    */.venv/*
+    */venv/*
+
+[report]
+show_missing = True
+precision = 2

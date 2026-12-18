@@ -1,0 +1,83 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/d5d1b6b64b72/DepGuard
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.14.2
+collecting ... collected 49 items
+
+tests/test_api_and_risk.py::test_osv_empty_response PASSED               [  2%]
+tests/test_api_and_risk.py::test_osv_pagination_and_withdrawn PASSED     [  4%]
+tests/test_api_and_risk.py::test_pypi_metadata_mock PASSED               [  6%]
+tests/test_api_and_risk.py::test_pypi_timeout PASSED                     [  8%]
+tests/test_api_and_risk.py::test_risk_classification[LOW-1-3-D\xfc\u015f\xfck Risk] PASSED [ 10%]
+tests/test_api_and_risk.py::test_risk_classification[CRITICAL-1-25-Orta Risk] PASSED [ 12%]
+tests/test_api_and_risk.py::test_risk_classification[HIGH-4-60-Y\xfcksek Risk] PASSED [ 14%]
+tests/test_dependency_parser.py::DependencyParserTests::test_poetry_parser PASSED [ 16%]
+tests/test_dependency_parser.py::DependencyParserTests::test_pyproject_parser PASSED [ 18%]
+tests/test_dependency_parser.py::DependencyParserTests::test_requirements_parser PASSED [ 20%]
+tests/test_final_regressions.py::test_legacy_parser_rows PASSED          [ 22%]
+tests/test_final_regressions.py::test_public_github_without_authorization PASSED [ 24%]
+tests/test_final_regressions.py::test_file_to_risk_integration PASSED    [ 26%]
+tests/test_final_regressions.py::test_dashboard_navigation PASSED        [ 28%]
+tests/test_final_regressions.py::test_invalid_repo_error PASSED          [ 30%]
+tests/test_final_regressions.py::test_snapshot_advisory PASSED           [ 32%]
+tests/test_final_regressions.py::test_methodology_and_file_page PASSED   [ 34%]
+tests/test_final_regressions.py::test_uploaded_requirements_end_to_end PASSED [ 36%]
+tests/test_manifest_discovery.py::test_manifest_types[requirements-dev.txt] PASSED [ 38%]
+tests/test_manifest_discovery.py::test_manifest_types[requirements/local.txt] PASSED [ 40%]
+tests/test_manifest_discovery.py::test_manifest_types[requirements/base.in] PASSED [ 42%]
+tests/test_manifest_discovery.py::test_manifest_types[nested/dev-requirements.txt] PASSED [ 44%]
+tests/test_manifest_discovery.py::test_manifest_types[setup.py] PASSED   [ 46%]
+tests/test_manifest_discovery.py::test_manifest_types[setup.cfg] PASSED  [ 48%]
+tests/test_manifest_discovery.py::test_manifest_types[Pipfile] PASSED    [ 51%]
+tests/test_manifest_discovery.py::test_manifest_types[pyproject.toml] PASSED [ 53%]
+tests/test_manifest_discovery.py::test_other_files_not_dependencies[README.md] PASSED [ 55%]
+tests/test_manifest_discovery.py::test_other_files_not_dependencies[package.json] PASSED [ 57%]
+tests/test_manifest_discovery.py::test_other_files_not_dependencies[pom.xml] PASSED [ 59%]
+tests/test_manifest_discovery.py::test_other_files_not_dependencies[requirements/constraints.txt] PASSED [ 61%]
+tests/test_manifest_discovery.py::test_other_files_not_dependencies[constraints.txt] PASSED [ 63%]
+tests/test_manifest_discovery.py::test_discover_nested_manifests PASSED  [ 65%]
+tests/test_manifest_discovery.py::test_setup_py_static_no_execution PASSED [ 67%]
+tests/test_manifest_discovery.py::test_dynamic_setup_is_not_guessed PASSED [ 69%]
+tests/test_manifest_discovery.py::test_pipfile PASSED                    [ 71%]
+tests/test_manifest_discovery.py::test_non_python_has_no_manifest PASSED [ 73%]
+tests/test_v2.py::test_pin PASSED                                        [ 75%]
+tests/test_v2.py::test_range PASSED                                      [ 77%]
+tests/test_v2.py::test_wildcard PASSED                                   [ 79%]
+tests/test_v2.py::test_poetry PASSED                                     [ 81%]
+tests/test_v2.py::test_empty PASSED                                      [ 83%]
+tests/test_v2.py::test_repo PASSED                                       [ 85%]
+tests/test_v2.py::test_bad_repo PASSED                                   [ 87%]
+tests/test_v2.py::test_unknown_no_network PASSED                         [ 89%]
+tests/test_v2.py::test_api_error PASSED                                  [ 91%]
+tests/test_v2.py::test_unknown_severity PASSED                           [ 93%]
+tests/test_v2.py::test_partial PASSED                                    [ 95%]
+tests/test_v2.py::test_score PASSED                                      [ 97%]
+tests/test_v2.py::test_duplicate PASSED                                  [100%]
+
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                        Stmts   Miss Branch BrPart   Cover   Missing
+------------------------------------------------------------------------
+app.py                        163     20     48     13  83.41%   39->exit, 40->exit, 41->exit, 46, 56->exit, 57->exit, 61, 77, 86, 115, 118-119, 127, 133-138, 147->152, 148->152, 149->152, 151, 160, 162-165, 175
+core/dependency_parser.py     115     19     60      9  81.71%   16, 31->28, 40-42, 50, 66-67, 75-76, 82-83, 85->84, 96, 101->94, 112-116, 122, 127
+core/github_analyzer.py        27      1     10      3  89.19%   8->12, 13->exit, 25
+core/osv_scanner.py            18      0     10      1  96.43%   16->19
+core/research.py               46      3     20      2  89.39%   14, 50-51
+core/risk_analyzer.py          14      0      8      0 100.00%
+------------------------------------------------------------------------
+TOTAL                         383     43    156     28  85.34%
+Coverage JSON written to file result/coverage-final.json
+======================== 49 passed, 1 warning in 15.74s ========================

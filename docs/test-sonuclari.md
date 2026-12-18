@@ -161,3 +161,12 @@ python -m pytest -v --cov=core --cov=app --cov-report=term-missing
 | **Toplam** | 383 | 43 | **88.77%** |
 
 Bu ifade/satır kapsamıdır, dal veya tüm olası davranış kapsamı değildir. [Tam günlük](../result/pytest-final.txt), [makinece okunur rapor](../result/coverage.json).
+
+
+## Tek doğruluk kaynağı ve son doğrulama (18 Aralık 2026)
+
+GitHub main kaynak dosyaları ve beş test dosyası yerel kopyayla blob SHA düzeyinde eşleşti. pytest.ini ve .coveragerc eklendikten sonra şu komut Linux araştırma ortamında çalıştırıldı:
+
+    python -m pytest -v --cov=. --cov-branch --cov-report=term-missing --cov-report=json:result/coverage-final.json
+
+**49 geçti, 0 başarısız, 1 üçüncü taraf eklenti uyarısı, 15,74 saniye.** Python 3.12.16, pytest 9.2.0, pytest-cov 7.1.0. İfade kapsamı 340/383 (%88,77), dal kapsamı 120/156 (%76,92), birleşik kapsam 460/539 (%85,34). tests, utils ve sanal ortam kapsam dışıdır. [Tam test günlüğü](../result/pytest_log.txt) · [JSON](../result/coverage-final.json).
