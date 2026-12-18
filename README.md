@@ -76,10 +76,10 @@ Tarayıcıda http://localhost:8501 adresini açın. Herkese açık GitHub depola
 
 ```bash
 python -m pip install -r requirements-dev.txt
-python -m pytest -v --cov=core --cov=app --cov-report=term-missing
+python -m pytest -v --cov=core --cov=app --cov-branch --cov-report=term-missing --cov-precision=2
 ```
 
-18 Aralık 2026 tarihinde 49 otomatik test başarıyla çalıştırılmıştır. Satır/ifade kapsamı 340/383 (%88,77); dal kapsamı ölçülmemiştir. Dosya yükleme, arayüz gezinmesi, eski ayrıştırıcı veri biçimi ve tokensız GitHub sorgusu için regresyon testleri eklenmiştir. v2.2 dosya biçimi keşfi ve statik ayrıştırma için ek senaryolar içerir. Ayrıntılar: [Test sonuçları](docs/test-sonuclari.md). Ağ hataları ve OSV yanıtları kontrollü taklit verilerle test edilir; bu sonuç gerçek ağ hizmetlerinin sürekli erişilebilir olduğunu göstermez.
+18 Aralık 2026 tarihinde 49 otomatik test başarıyla çalıştırılmıştır. Satır/ifade kapsamı 340/383 (%88,77); dal kapsamı 120/156 (%76,92); birleşik kapsam 460/539 (%85,34). Dosya yükleme, arayüz gezinmesi, eski ayrıştırıcı veri biçimi ve tokensız GitHub sorgusu için regresyon testleri eklenmiştir. v2.2 dosya biçimi keşfi ve statik ayrıştırma için ek senaryolar içerir. Ayrıntılar: [Test sonuçları](docs/test-sonuclari.md). Ağ hataları ve OSV yanıtları kontrollü taklit verilerle test edilir; bu sonuç gerçek ağ hizmetlerinin sürekli erişilebilir olduğunu göstermez.
 
 ## Araştırma çıktıları
 
@@ -89,7 +89,8 @@ python -m pytest -v --cov=core --cov=app --cov-report=term-missing
 - [Ham Advisory kayıtları](data/advisory_ham.json)
 - [Metodoloji](docs/metodoloji.md)
 - [Canlı DepGuard depo taraması](result/depo_tarama_final.csv): 7 kesin paket-sürüm kaydı, 7 doğrulandı, OSV 0 bilinen açıklık döndürdü (18 Aralık 2026; geçişli bağımlılıklar dahil değil).
-- [Kapsama JSON raporu](result/coverage.json) · [Gerçek PyTest günlüğü](result/pytest-final.txt)
+- [İfade kapsamı JSON raporu](result/coverage.json) · [Gerçek PyTest günlüğü](result/pytest-final.txt)
+- [Dal kapsamı JSON raporu](result/coverage-branch.json) · [Dal kapsamı test günlüğü](result/pytest-branch.txt)
 
 ![100 Advisory kaydının ciddiyet dağılımı](result/advisory_final.png)
 
