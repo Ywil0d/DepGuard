@@ -139,3 +139,25 @@ tests/test_v2.py::test_duplicate PASSED                                  [100%]
 
 ============================= 42 passed in 10.42s ==============================
 ```
+
+
+## Final doğrulaması ve kapsama (18 Aralık 2026)
+
+Ek 7 senaryo: OSV boş yanıt, sayfalama/iptal edilmiş kayıtlar, PyPI kontrollü sürüm-tarih yanıtı, PyPI zaman aşımı ve üç risk kategorisi. Toplam **49 başarılı, 0 başarısız** (11,59 s). Bu ölçüm Linux/araştırma çalışma ortamında yürütüldü, öğrencinin kişisel bilgisayarında değil.
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -v --cov=core --cov=app --cov-report=term-missing
+```
+
+| Dosya | İfade | Eksik | Kapsama |
+|---|---:|---:|---:|
+| app.py | 163 | 20 | 87.7% |
+| core/dependency_parser.py | 115 | 19 | 83.5% |
+| core/github_analyzer.py | 27 | 1 | 96.3% |
+| core/osv_scanner.py | 18 | 0 | 100.0% |
+| core/research.py | 46 | 3 | 93.5% |
+| core/risk_analyzer.py | 14 | 0 | 100.0% |
+| **Toplam** | 383 | 43 | **88.77%** |
+
+Bu ifade/satır kapsamıdır, dal veya tüm olası davranış kapsamı değildir. [Tam günlük](../result/pytest-final.txt), [makinece okunur rapor](../result/coverage.json).

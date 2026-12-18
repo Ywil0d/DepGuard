@@ -2,6 +2,8 @@
 
 DepGuard, açık kaynak Python projelerindeki doğrudan bildirilen bağımlılıkları inceleyen bir araştırma prototipidir. Bilinen güvenlik açığı kayıtlarını paket sürümleriyle eşleştirir; sürüm yaşı, güncellik ve açıklık ciddiyetini raporlar.
 
+**Ders:** Araştırma Yöntem ve Teknikleri — 2026 final projesi  
+**Proje durumu:** Final sürümü v2.2 tamamlandı; test ve tekrarlanabilir analiz çıktıları mevcut.  
 **Geliştirici:** Yağmur Gülseren Çaldaş  
 **Canlı demo:** [Streamlit](https://depguard.streamlit.app/)  
 **Veri analizi:** [Google Colab defteri](https://colab.research.google.com/github/Ywil0d/DepGuard/blob/main/DepGuard_Veri_Analizi.ipynb)
@@ -74,10 +76,10 @@ Tarayıcıda http://localhost:8501 adresini açın. Herkese açık GitHub depola
 
 ```bash
 python -m pip install -r requirements-dev.txt
-python -m pytest -v
+python -m pytest -v --cov=core --cov=app --cov-report=term-missing
 ```
 
-18 Aralık 2026 tarihinde 42 otomatik test başarıyla çalıştırılmıştır. Dosya yükleme, arayüz gezinmesi, eski ayrıştırıcı veri biçimi ve tokensız GitHub sorgusu için regresyon testleri eklenmiştir. v2.2 dosya biçimi keşfi ve statik ayrıştırma için ek senaryolar içerir. Ayrıntılar: [Test sonuçları](docs/test-sonuclari.md). Ağ hataları ve OSV yanıtları kontrollü taklit verilerle test edilir; bu sonuç gerçek ağ hizmetlerinin sürekli erişilebilir olduğunu göstermez.
+18 Aralık 2026 tarihinde 49 otomatik test başarıyla çalıştırılmıştır. Satır/ifade kapsamı 340/383 (%88,77); dal kapsamı ölçülmemiştir. Dosya yükleme, arayüz gezinmesi, eski ayrıştırıcı veri biçimi ve tokensız GitHub sorgusu için regresyon testleri eklenmiştir. v2.2 dosya biçimi keşfi ve statik ayrıştırma için ek senaryolar içerir. Ayrıntılar: [Test sonuçları](docs/test-sonuclari.md). Ağ hataları ve OSV yanıtları kontrollü taklit verilerle test edilir; bu sonuç gerçek ağ hizmetlerinin sürekli erişilebilir olduğunu göstermez.
 
 ## Araştırma çıktıları
 
@@ -86,6 +88,19 @@ python -m pytest -v
 - [Final ciddiyet grafiği](result/advisory_final.png)
 - [Ham Advisory kayıtları](data/advisory_ham.json)
 - [Metodoloji](docs/metodoloji.md)
+- [Kapsama JSON raporu](result/coverage.json) · [Gerçek PyTest günlüğü](result/pytest-final.txt)
+
+![100 Advisory kaydının ciddiyet dağılımı](result/advisory_final.png)
+
+| Ciddiyet | Kayıt |
+|---|---:|
+| Kritik | 7 |
+| Yüksek | 53 |
+| Orta | 31 |
+| Düşük | 9 |
+| Toplam | 100 |
+
+Advisory araştırması 100 kayıtlık arşivi kullanır. Arayüzde kayıtlı veri ekranının varsayılan seçimi 50 kayıttır; bu, arşiv toplamı değildir.
 
 ## UML diyagramları
 
