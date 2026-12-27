@@ -1,7 +1,5 @@
-# DepGuard runtime dependencies (Streamlit Community Cloud)
-streamlit==1.68.0
-requests==2.34.2
-packaging==26.4
-pandas==2.2.3; python_version < "3.14"
-pandas==2.3.3; python_version >= "3.14"
-matplotlib==3.10.8
+streamlit>=1.40.0
+requests>=2.32.0
+packaging>=24.0
+pandas>=2.2.0
+matplotlib>=3.10.0
